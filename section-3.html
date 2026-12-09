@@ -22,7 +22,7 @@
 <li><a href="https://www.rfc-editor.org/rfc/rfc7742">WebRTC Video Processing and Codec Requirements</a>。A. B. Roach，RFC 7742（2016）。第 5 節列出必須實作的編碼，適合查證通話案例。</li>
 <li><a href="https://www.rfc-editor.org/rfc/rfc8216">HTTP Live Streaming</a>。R. Pantos、W. May，RFC 8216（2017）。查看第 4.3.4.2 節的 BANDWIDTH 與 AVERAGE-BANDWIDTH，可學會辨認串流版本標示的峰值與平均頻寬。</li></ol>
 <section lang="en"><h2>Personal Reflection</h2><p>I learned that even when the ball&rsquo;s position is predicted correctly, there can still be a residual. In my drawing, the ball is brighter in the actual frame. The actual pixel value is 106, while the predicted value for the same pixel is 100, so the residual is +6.</p><p>I checked Section 5 of RFC 7742 and found that WebRTC browsers are required to implement both VP8 and H.264 Constrained Baseline. When two browsers agree on a codec they both support, each browser can use it to encode the video it sends and decode the video it receives. <a href="https://www.rfc-editor.org/rfc/rfc7742.html#section-5">RFC 7742, Section 5</a>.</p><p>I also learned that inter-frame prediction is less effective after a scene cut. If the video cuts from a sports field to a classroom, the previous frame may have few blocks that match the new scene, so the prediction error can be larger.</p></section>
-<section lang="en"><h2>AI and Source Use</h2><p>I used OpenAI Codex to help me understand video compression concepts, draft and revise the English text, create the interactive demonstration, and update the website. I drew the hand-drawn illustration myself and personally checked Section 5 of RFC 7742. OpenAI Codex was the only AI tool I used for this chapter.</p></section></main>
+<section lang="en"><h2>AI and Source Use</h2><p>I used OpenAI Codex mainly to find relevant references and learn about video compression. I also used AI to help revise the English text and develop the interactive demonstration. I drew the illustration myself and verified the WebRTC codec requirement by reading Section 5 of RFC 7742.</p></section></main>
 <script>
 const slider = document.querySelector('#shift');
 slider.addEventListener('input', () => {
@@ -32,6 +32,7 @@ slider.addEventListener('input', () => {
   document.querySelector('#feedback').textContent = distance === 3 ? '球的位置對齊了！如果顏色也一樣，這個示意區塊的殘差就是零。' : '還差 ' + Math.abs(3 - distance) + ' 格，再比較目前影格與預測。';
 });
 </script></html>
+
 
 
 
