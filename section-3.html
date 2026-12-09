@@ -7,8 +7,8 @@
 <figure><figcaption>圖一　用參考影格預測球的位置（示意圖草稿）</figcaption><p>參考影格</p><div class="track"><i class="ball" style="left:10%"></i></div><p>目前影格</p><div class="track"><i class="ball" style="left:calc(10% + 75px)"></i></div><p>你的預測</p><div class="track"><i id="ball" class="ball" style="left:10%"></i></div><label>向右移 <input id="shift" type="range" min="0" max="4" value="0"> <output id="steps">0</output> 格</label><p id="feedback" aria-live="polite">比較下方兩列，試著讓球對齊。</p></figure>
 <p>即使球的位置抓對了，光線也可能改變。若球上一個像素的預測亮度是 100，實際亮度是 106，兩者相減得到的 <strong>+6 就是殘差</strong>。編碼器通常會對殘差做轉換、量化和熵編碼。若解碼後的修正量只剩 +5，重建亮度就是 105。這個少掉的亮度單位，正好連到<a href="section-1.html">第一章的量化與有損壓縮</a>。</p>
 <figure lang="en" style="background:#fff;color:#182f32">
-<div style="position:relative;width:100%;aspect-ratio:1.86;overflow:hidden">
-<img src="motion-prediction.jpg" alt="Three five-cell rows show the reference ball in cell one and the predicted and actual balls in cell four. The actual ball is lighter, with an example pixel residual of 106 minus 100, or plus 6." style="position:absolute;left:50%;top:50%;height:186%;max-width:none;transform:translate(-50%,-50%) rotate(-90deg)">
+<div >
+<img src="motion-prediction.jpg?v=2" alt="Three five-cell rows show the reference ball in cell one and the predicted and actual balls in cell four. The actual ball is lighter, with an example pixel residual of 106 minus 100, or plus 6." style="display:block;width:100%;height:auto">
 </div>
 <figcaption><strong>Hand-drawn illustration of motion prediction and residuals.</strong> The ball moves three cells to the right. The predicted and actual positions match, but one example pixel is brighter in the actual frame. The residual is 106 − 100 = +6. Illustration by 曾明威.</figcaption>
 </figure><h2>I、P、B 如何借用畫面？</h2><p>以 H.264 常見的簡化說法來看，I 使用同一張畫面內的資訊預測；P 可從一組參考影格預測；B 可以從兩組參考影格取樣並組合。P 和 B 裡也能有採用畫面內預測的區塊。若顯示順序是 I₀、B₁、P₂，而 B₁ 用到 P₂，解碼器就得先重建 P₂，再重建 B₁。這也說明了為什麼影片的解碼順序和播放順序可能不同。</p>
@@ -32,6 +32,7 @@ slider.addEventListener('input', () => {
   document.querySelector('#feedback').textContent = distance === 3 ? '球的位置對齊了！如果顏色也一樣，這個示意區塊的殘差就是零。' : '還差 ' + Math.abs(3 - distance) + ' 格，再比較目前影格與預測。';
 });
 </script></html>
+
 
 
 
