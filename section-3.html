@@ -1,44 +1,64 @@
 <!doctype html>
-<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>影片壓縮技術｜多媒體壓縮</title>
-<style>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Video Compression Technologies | Multimedia Compression</title><style>
 *{box-sizing:border-box}body{margin:auto;max-width:840px;padding:30px clamp(16px,5vw,48px) 70px;background:#faf8f2;color:#182f32;font:17px/1.8 "Microsoft JhengHei",sans-serif}header{border-bottom:4px solid #16736c}h1{font-size:clamp(36px,7vw,62px);margin:5px 0}h2{margin-top:2em}a{color:#006a65}figure{margin:1em 0;padding:20px;background:#123b40;color:white;border-radius:10px}figure p{margin:.3em 0}.track{height:35px;margin:6px 0 14px;background:repeating-linear-gradient(90deg,#284c50 0 24px,#44666a 24px 25px);position:relative}.ball{position:absolute;top:5px;width:25px;height:25px;border-radius:50%;background:#ffc56b}input{vertical-align:middle;max-width:48%}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:9px;border-bottom:1px solid #a9bab6}summary{cursor:pointer;color:#006a65;font-weight:bold}li{margin-bottom:12px}small{color:#405956}
-</style><main><nav><a href='index.html'>多媒體壓縮首頁</a> · <a href='resources.html'>資源庫</a></nav><header><small>多媒體壓縮 ／ 第三章</small><h1>影片壓縮技術</h1><p>負責人：曾明威</p></header>
-<h2>球往右移，需要重傳整張畫面嗎？</h2><p>攝影機固定拍著球場。下一格裡，球移動了，草地卻幾乎一樣。編碼器可以把畫面分成區塊，到已重建的參考影格尋找相似區塊。尋找合適位移叫<strong>運動估計</strong>；依位移取出參考像素、拼出預測畫面叫<strong>運動補償</strong>。解碼器收到參考資訊與運動向量，就能做出同一份預測。</p>
-<figure><figcaption>圖一　用參考影格預測球的位置（示意圖草稿）</figcaption><p>參考影格</p><div class="track"><i class="ball" style="left:10%"></i></div><p>目前影格</p><div class="track"><i class="ball" style="left:calc(10% + 75px)"></i></div><p>你的預測</p><div class="track"><i id="ball" class="ball" style="left:10%"></i></div><label>向右移 <input id="shift" type="range" min="0" max="4" value="0"> <output id="steps">0</output> 格</label><p id="feedback" aria-live="polite">比較下方兩列，試著讓球對齊。</p></figure>
-<p>即使球的位置抓對了，光線也可能改變。若球上一個像素的預測亮度是 100，實際亮度是 106，兩者相減得到的 <strong>+6 就是殘差</strong>。編碼器通常會對殘差做轉換、量化和熵編碼。若解碼後的修正量只剩 +5，重建亮度就是 105。這個少掉的亮度單位，正好連到<a href="section-1.html">第一章的量化與有損壓縮</a>。</p>
+</style></head><body><main><nav aria-label="Team website"><a href="index.html">Home</a> · <a href="resources.html">Resources</a> · <a href="contributions.html">Team Contributions</a></nav>
+<header><small>Multimedia Compression / Section 3</small><h1>Video Compression Technologies</h1><p>Author <span lang="zh-Hant">曾明威</span></p></header>
+<h2>How does an encoder predict motion?</h2>
+<p>A stationary camera records a ball crossing a field. As the ball moves, much of the background stays the same. The encoder divides the current picture into blocks and searches previously reconstructed reference pictures for similar blocks. This search is <strong>motion estimation</strong>. Using the resulting motion vector to read reference pixels and build the prediction is <strong>motion compensation</strong>. The decoder uses the signaled reference and motion information to build the same prediction.</p>
+<figure><figcaption>Predict the ball’s position</figcaption>
+<p>Reference frame</p><div class="track"><i class="ball" style="left:10%"></i></div>
+<p>Actual frame</p><div class="track"><i class="ball" style="left:calc(10% + 75px)"></i></div>
+<p>Predicted frame</p><div class="track"><i id="ball" class="ball" style="left:10%"></i></div>
+<label for="shift">Move right (cells)</label> <input id="shift" type="range" min="0" max="4" value="0"> <output id="steps" for="shift">0</output>
+<p id="feedback" aria-live="polite">Move the slider to line up the predicted and actual positions.</p></figure>
+<p>When a pixel’s actual brightness is 106 and its predicted brightness is 100, the <strong>residual</strong> is +6. Encoders typically transform, quantize, and entropy-code the residual. If quantization changes the decoded correction to +5, the reconstructed brightness is 105. <a href="section-1.html">Section 1 on compression fundamentals</a> explains how quantization can introduce this kind of loss.</p>
 <figure lang="en" style="background:#fff;color:#182f32">
 <div >
 <img src="motion-prediction.jpg?v=2" alt="Three five-cell rows show the reference ball in cell one and the predicted and actual balls in cell four. The actual ball is lighter, with an example pixel residual of 106 minus 100, or plus 6." style="display:block;width:100%;height:auto">
 </div>
-<figcaption><strong>Hand-drawn illustration of motion prediction and residuals.</strong> The ball moves three cells to the right. The predicted and actual positions match, but one example pixel is brighter in the actual frame. The residual is 106 − 100 = +6. Illustration by 曾明威.</figcaption>
-</figure><h2>I、P、B 如何借用畫面？</h2><p>以 H.264 常見的簡化說法來看，I 使用同一張畫面內的資訊預測；P 可從一組參考影格預測；B 可以從兩組參考影格取樣並組合。P 和 B 裡也能有採用畫面內預測的區塊。若顯示順序是 I₀、B₁、P₂，而 B₁ 用到 P₂，解碼器就得先重建 P₂，再重建 B₁。這也說明了為什麼影片的解碼順序和播放順序可能不同。</p>
-<h2>三種編碼標準怎麼比較？</h2><table><tr><th>標準</th><th>讀規格時可以比較的設計</th></tr><tr><td>H.264／AVC [1]</td><td>以巨集區塊為基本架構，可再切分做運動預測。</td></tr><tr><td>H.265／HEVC [2]</td><td>以編碼樹單元組織畫面，可依局部細節遞迴分割。</td></tr><tr><td>AV1 [3]</td><td>以超級區塊組織畫面，支援多種分割形狀與複合預測。</td></tr></table><p>大片天空與快速移動的人群適合的分割方式可能不同。比較壓縮效率時，要固定片源、解析度和影格率，再看達到相近畫質所需的位元率，也要記錄編碼設定。</p>
-<h2>同樣的技術，兩種實際需求</h2><p><b>WebRTC 視訊通話。</b> 通話雙方要能解讀對方送來的資料。RFC 7742 第 5 節規定 WebRTC 瀏覽器必須實作 VP8 與 H.264 Constrained Baseline。這項要求讓不同瀏覽器有共同的編碼選項。[4]</p><p><b>HLS 影音串流。</b> 同一段影片可準備多個版本，播放器根據可用頻寬選取適合的版本。平均位元率代表每秒使用的位元數。平均 4 Mb/s 的純影片播放 10 秒約需 40 Mb，也就是 5 MB，未計聲音和封裝。網路變慢時如何選擇下一段，可接著看<a href="section-6.html">第六章的自適應位元率串流</a>。[5]</p>
-<details><summary>練習：如果影片長度加倍，平均位元率保持一樣，資料量會怎樣？</summary><p>資料量也會加倍。4 Mb/s × 20 秒 ÷ 8 = 10 MB。注意小寫 b 是 bit，大寫 B 是 byte。</p></details>
-<h2>延伸閱讀與引用</h2><ol>
-<li><a href="https://www.itu.int/rec/T-REC-H.264">Advanced video coding for generic audiovisual services</a>。ITU-T，H.264 標準（2026 版）。查閱影格間預測與 slice 類型，可核對 I、P、B 的簡化說明。</li>
-<li><a href="https://www.itu.int/rec/T-REC-H.265">High efficiency video coding</a>。ITU-T，H.265 標準（2026 版）。搜尋 coding tree unit，可追蹤畫面如何從大區域分割成較小區塊。</li>
-<li><a href="https://aomedia.org/specifications/av1/">AV1 Video Codec</a>。Alliance for Open Media，官方規格入口。開啟 Bitstream and Decoding Process Specification，搜尋 superblock，可對照 AV1 的區塊結構與表格。</li>
-<li><a href="https://www.rfc-editor.org/rfc/rfc7742">WebRTC Video Processing and Codec Requirements</a>。A. B. Roach，RFC 7742（2016）。第 5 節列出必須實作的編碼，適合查證通話案例。</li>
-<li><a href="https://www.rfc-editor.org/rfc/rfc8216">HTTP Live Streaming</a>。R. Pantos、W. May，RFC 8216（2017）。查看第 4.3.4.2 節的 BANDWIDTH 與 AVERAGE-BANDWIDTH，可學會辨認串流版本標示的峰值與平均頻寬。</li></ol>
+<figcaption><strong>Hand-drawn illustration of motion prediction and residuals.</strong> The ball moves three cells to the right. The predicted and actual positions match, but one example pixel is brighter in the actual frame. The residual is 106 − 100 = +6. Illustration by <span lang="zh-Hant">曾明威</span>.</figcaption>
+</figure>
+<h2>I, P, and B prediction in H.264</h2>
+<p>I slices predict from the same picture. P slices can use one reference list, and B slices can use two, including combining predictions. P and B slices can also include intra-coded blocks. If the display order is I₀, B₁, P₂ and B₁ references P₂, the decoder reconstructs P₂ before B₁. Decoding and display order can therefore differ. [1]</p>
+<h2>Codec comparison</h2>
+<table><thead><tr><th scope="col">Standard</th><th scope="col">Block structure and prediction</th></tr></thead><tbody>
+<tr><td>H.264 / AVC [1]</td><td>Uses macroblocks that can be subdivided for motion prediction.</td></tr>
+<tr><td>H.265 / HEVC [2]</td><td>Organizes pictures into coding tree units that can be recursively split.</td></tr>
+<tr><td>AV1 [3]</td><td>Organizes pictures into superblocks and supports several partition shapes and compound prediction.</td></tr>
+</tbody></table>
+<p>To compare compression efficiency, keep the source, resolution, and frame rate fixed. Record encoder settings and compare the bitrates needed for similar visual quality.</p>
+<h2>Applications</h2>
+<p><strong>WebRTC video calls.</strong> Participants need a shared codec to decode each other’s video. RFC 7742 requires WebRTC browsers to implement VP8 and H.264 Constrained Baseline. [4]</p>
+<p><strong>HLS video streaming.</strong> A player can choose among versions of the same video as network conditions change. A 10-second video at an average of 4 Mb/s uses about 40 megabits, or 5 megabytes, excluding audio and container overhead. <a href="section-6.html#abr">Section 6 on adaptive bitrate streaming</a> explains how the player can select a different version for the next segment. [5]</p>
+<details><summary>What happens to the file size if the duration doubles at the same average bitrate?</summary><p>It doubles. At 4 Mb/s, 20 seconds of video needs about 10 MB. Lowercase b denotes bits, and uppercase B denotes bytes.</p></details>
+<h2>Annotated Resources</h2><ol>
+<li><a href="https://www.itu.int/rec/T-REC-H.264">Advanced video coding for generic audiovisual services</a>. ITU-T, H.264 standard (2026 edition). Read about inter prediction and slice types to check how I, P, and B use reference pictures.</li>
+<li><a href="https://www.itu.int/rec/T-REC-H.265">High efficiency video coding</a>. ITU-T, H.265 standard (2026 edition). Search for “coding tree unit” to see how a large region is split into smaller blocks.</li>
+<li><a href="https://aomedia.org/specifications/av1/">AV1 Video Codec</a>. Alliance for Open Media, official specification portal. Open the bitstream and decoding specification and find “superblock” to see how AV1 organizes blocks.</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc7742.html#section-5">WebRTC Video Processing and Codec Requirements</a>. A. B. Roach, RFC 7742 (2016). Section 5 gives the mandatory codecs for the video call example.</li>
+<li><a href="https://www.rfc-editor.org/rfc/rfc8216">HTTP Live Streaming</a>. R. Pantos and W. May, RFC 8216 (2017). Section 4.3.4.2 explains the peak and average bandwidth values advertised for variants.</li>
+</ol>
 <section lang="en"><h2>Personal Reflection</h2><p>I learned that even when the ball&rsquo;s position is predicted correctly, there can still be a residual. In my drawing, the ball is brighter in the actual frame. The actual pixel value is 106, while the predicted value for the same pixel is 100, so the residual is +6.</p><p>I checked Section 5 of RFC 7742 and found that WebRTC browsers are required to implement both VP8 and H.264 Constrained Baseline. When two browsers agree on a codec they both support, each browser can use it to encode the video it sends and decode the video it receives. <a href="https://www.rfc-editor.org/rfc/rfc7742.html#section-5">RFC 7742, Section 5</a>.</p><p>I also learned that inter-frame prediction is less effective after a scene cut. If the video cuts from a sports field to a classroom, the previous frame may have few blocks that match the new scene, so the prediction error can be larger.</p></section>
-<section lang="en"><h2>AI and Source Use</h2><p>I used OpenAI Codex mainly to find relevant references and learn about video compression. I also used AI to help revise the English text and develop the interactive demonstration. I drew the illustration myself and verified the WebRTC codec requirement by reading Section 5 of RFC 7742.</p></section></main>
+<section lang="en"><h2>AI and Source Use</h2><p>I used OpenAI Codex mainly to find relevant references and learn about video compression. I also used AI to help revise the English text and develop the interactive demonstration. I drew the illustration myself and verified the WebRTC codec requirement by reading Section 5 of RFC 7742.</p></section>
 <script>
 const slider = document.querySelector('#shift');
 slider.addEventListener('input', () => {
   const distance = Number(slider.value);
   document.querySelector('#ball').style.left = 'calc(10% + ' + distance * 25 + 'px)';
   document.querySelector('#steps').textContent = distance;
-  document.querySelector('#feedback').textContent = distance === 3 ? '球的位置對齊了！如果顏色也一樣，這個示意區塊的殘差就是零。' : '還差 ' + Math.abs(3 - distance) + ' 格，再比較目前影格與預測。';
+  document.querySelector('#feedback').textContent = distance === 3
+    ? 'The positions match! If the pixel values also match, the residual is zero.'
+    : 'The positions differ by ' + Math.abs(3 - distance) + (Math.abs(3 - distance) === 1 ? ' cell.' : ' cells.');
 });
-</script></html>
-
-
-
-
-
-
-
-
-
-
+</script>
+<script>
+const slider = document.querySelector('#shift');
+slider.addEventListener('input', () => {
+  const distance = Number(slider.value);
+  document.querySelector('#ball').style.left = 'calc(10% + ' + distance * 25 + 'px)';
+  document.querySelector('#steps').textContent = distance;
+  document.querySelector('#feedback').textContent = distance === 3
+    ? 'The positions match! If the pixel values also match, the residual is zero.'
+    : 'The positions differ by ' + Math.abs(3 - distance) + (Math.abs(3 - distance) === 1 ? ' cell.' : ' cells.');
+});
+</script></main></body></html>

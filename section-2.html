@@ -1,2 +1,115 @@
-<!doctype html><html lang='zh-Hant'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><title>圖片壓縮技術｜多媒體壓縮</title><link rel='stylesheet' href='style.css'><main><nav><a href='index.html'>多媒體壓縮首頁</a> · <a href='resources.html'>資源庫</a> · <a href='contributions.html'>分工紀錄</a></nav><h1>圖片壓縮技術</h1><p>本章待組員提供內容。</p></main></html>
+<!DOCTYPE html>
 
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="Image compression technologies: JPEG, PNG, WebP and AVIF." name="description"/>
+<title>Image Compression Technologies | Section 2</title>
+<style>
+            /* Self-contained: no external fonts, scripts, styles, or image files. */
+            :root {
+                color-scheme: light;
+                --ink: #202b34;
+                --muted: #54616a;
+                --accent: #176456;
+                --line: #dce3e5;
+                --soft: #f4f7f7;
+            }
+
+            * { box-sizing: border-box; }
+            html { scroll-behavior: smooth; }
+            body {
+                margin: 0;
+                color: var(--ink);
+                background: #fff;
+                font: 1rem/1.75 system-ui, -apple-system, "Segoe UI", sans-serif;
+            }
+            a { color: var(--accent); text-underline-offset: .2em; }
+            a:hover { text-decoration-thickness: 2px; }
+            a:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
+            .skip-link { position: absolute; left: 1rem; top: -5rem; background: white; padding: .6rem; }
+            .skip-link:focus { top: 1rem; }
+            .page { max-width: 1060px; padding: 0 32px; margin: auto; }
+            header { border-bottom: 1px solid var(--line); padding: 64px 0 32px; }
+            .eyebrow { font-size: .875rem; letter-spacing: .1em; text-transform: uppercase; color: var(--accent); font-weight: 650; }
+            h1 { font-size: clamp(2rem, 5vw, 3.25rem); line-height: 1.15; letter-spacing: -.035em; max-width: 820px; margin: 14px 0 24px; }
+            h2 { font-size: 1.6rem; line-height: 1.3; letter-spacing: -.02em; margin: 0 0 20px; }
+            h3 { font-size: 1.125rem; line-height: 1.45; margin: 0 0 8px; }
+            p { margin: 0 0 16px; }
+            .metadata, figcaption, .note { color: var(--muted); font-size: .9375rem; }
+            .byline { display: flex; flex-wrap: wrap; gap: 8px 28px; margin: 0; }
+            .layout { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 44px; }
+            nav { align-self: start; position: sticky; top: 24px; padding: 36px 0; }
+            nav p { font-weight: 650; font-size: .875rem; margin-bottom: 12px; }
+            nav ul { list-style: none; margin: 0; padding: 0; }
+            nav li { margin: 0 0 9px; }
+            nav a { color: var(--muted); font-size: .9375rem; text-decoration: none; }
+            nav a:hover { color: var(--accent); text-decoration: underline; }
+            main { min-width: 0; }
+            section { padding: 36px 0; border-bottom: 1px solid var(--line); scroll-margin-top: 24px; }
+            .cite { font-size: .875rem; white-space: nowrap; }
+            .table-wrap { overflow-x: auto; margin: 20px 0 12px; }
+            table { width: 100%; border-collapse: collapse; text-align: left; font-size: .9375rem; }
+            caption { text-align: left; font-weight: 600; margin-bottom: 12px; }
+            th, td { padding: 13px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+            th { background: var(--soft); font-weight: 600; }
+            figure { margin: 24px 0 0; }
+            .illustration { background: var(--soft); border: 1px solid var(--line); padding: 24px; text-align: center; }
+            .illustration img { width: 100%; max-width: 350px; height: auto; display: block; margin: auto; }
+            figcaption { margin-top: 16px; }
+            figcaption strong { display: block; color: var(--ink); margin-bottom: 8px; }
+            .callout { border-left: 3px solid var(--accent); padding: 14px 20px; background: var(--soft); margin: 20px 0; }
+            .callout p:last-child { margin-bottom: 0; }
+            .case + .case { margin-top: 24px; }
+            .resources { padding-left: 24px; margin: 0; }
+            .resources li { padding: 0 0 24px 8px; margin-bottom: 24px; border-bottom: 1px solid var(--line); scroll-margin-top: 24px; }
+            .resources li:last-child { border: 0; padding-bottom: 0; margin-bottom: 0; }
+            .resources p { margin-bottom: 8px; }
+            .related article + article { margin-top: 24px; }
+            footer { padding: 28px 0 40px; color: var(--muted); font-size: .875rem; }
+            @media (max-width: 760px) {
+                .page { padding: 0 20px; }
+                header { padding-top: 36px; }
+                .layout { display: block; }
+                nav { position: static; padding: 24px 0; border-bottom: 1px solid var(--line); }
+                nav ul { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+                nav li { margin: 0; }
+                section { padding: 28px 0; }
+                .illustration { padding: 16px; }
+                th, td { padding: 10px 8px; }
+            }
+            @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+            @media print {
+                .page { max-width: none; padding: 0; }
+                nav, .skip-link, .back-top { display: none; }
+                .layout { display: block; }
+                header { padding-top: 0; }
+                section { padding: 20px 0; }
+                h2, h3 { break-after: avoid; }
+                tr, figure { break-inside: avoid; }
+                .illustration img { max-width: 240px; }
+            }
+        </style>
+</head>
+<body id="top">
+<nav aria-label="Team website"><a href="index.html">Home</a> · <a href="resources.html">Resources</a> · <a href="contributions.html">Team Contributions</a></nav>
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="page">
+<header>
+<p class="eyebrow">Topic 1 · Multimedia Compression · Section 2</p>
+<h1>Image Compression Technologies</h1>
+<p class="byline"><span>Author: <span lang="zh-Hant">王文軒</span></span></p>
+<p class="metadata">Introduction to Multimedia Communications</p>
+</header>
+<div class="layout">
+<nav aria-label="On this page">
+<p>ON THIS PAGE</p>
+<ul><li><a href="#introduction">Introduction</a></li><li><a href="#jpeg">JPEG and Transform-Based Compression</a></li><li><a href="#prediction">Predictive Methods and Modern Formats</a></li><li><a href="#illustration">Technical Illustration</a></li><li><a href="#comparison">Structured Comparison</a></li><li><a href="#cases">Practical Use Cases</a></li><li><a href="#reflection">Learning Reflection</a></li><li><a href="#resources">Curated External Resources</a></li><li><a href="#connections">Connections to Other Sections</a></li><li><a href="#ai-use">AI and Source Use</a></li></ul>
+</nav>
+<main id="main"><section id="introduction"><h2>Introduction</h2><p>Image compression reduces the amount of data needed to store and transmit digital images. Lossless compression preserves the original pixel values, while lossy compression trades some image information for smaller files. This section introduces JPEG, PNG, WebP and AVIF.</p></section><section id="jpeg"><h2>JPEG and Transform-Based Compression</h2><p>Typical lossy JPEG divides image components into 8 × 8 blocks and applies the Discrete Cosine Transform (DCT). The DCT converts spatial pixel values into frequency coefficients. Quantization rounds the coefficients, often reducing fine details and producing more zeros. Entropy coding then represents the remaining data efficiently. <a class="cite" href="#ref-1">[1]</a> <a class="cite" href="#ref-2">[2]</a></p><div class="callout"><p><strong>Key principle:</strong> Stronger quantization usually reduces file size but increases reconstruction error. The DCT itself is not the main source of intentional information loss.</p></div></section><section id="prediction"><h2>Predictive Methods and Modern Formats</h2><h3>PNG</h3><p>PNG uses reversible row filters to predict pixel bytes from neighboring bytes. The residuals are compressed using DEFLATE. The original pixel values can be recovered exactly. <a class="cite" href="#ref-3">[3]</a></p><h3>WebP</h3><p>Lossy WebP uses VP8 intra-frame coding with prediction, transforms and quantization. Lossless WebP uses reversible transforms and entropy coding. It also supports transparency. <a class="cite" href="#ref-4">[4]</a></p><h3>AVIF</h3><p>AVIF stores images coded using AV1. AV1 combines spatial prediction, transform coding and entropy coding, and supports lossy and lossless coding configurations. AVIF also supports high bit depth and alpha through its image format structure. <a class="cite" href="#ref-5">[5]</a></p></section><section id="illustration"><h2>Technical Illustration</h2><figure><div class="illustration"><img alt="Typical lossy JPEG encoding workflow" src="jpeg-workflow.png" style="max-width:500px;width:100%;height:auto"/></div><figcaption><strong>Figure 1. Typical lossy JPEG encoding workflow</strong>Original diagram generated for this report, based on references <a class="cite" href="#ref-1">[1]</a> <a class="cite" href="#ref-2">[2]</a>. Simplified baseline workflow.</figcaption></figure><figure><div class="illustration" style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><img alt="Original synthetic image" src="original.png"/><p>Original PNG · 4,804 bytes</p></div><div><img alt="Low quality JPEG" src="compressed.jpg"/><p>JPEG quality 8 · 2,514 bytes</p></div></div><p><a href="compression-comparison.png">Open the side-by-side comparison image</a></p><figcaption><strong>Figure 2. Actual JPEG encoding example</strong>A synthetic test image encoded using Pillow. Low-quality JPEG introduces visible block artifacts and blurred edges. File sizes are measured for this example only; the quality setting is encoder-specific and does not establish a general format ranking.</figcaption></figure></section><section id="comparison"><h2>Structured Comparison</h2><div class="table-wrap"><table><caption>Image format features and practical uses</caption><thead><tr><th>Format</th><th>Compression</th><th>Transparency</th><th>Typical use</th></tr></thead><tbody><tr><th>JPEG <a class="cite" href="#ref-1">[1]</a></th><td>Typically lossy</td><td>No</td><td>Photographs</td></tr><tr><th>PNG <a class="cite" href="#ref-3">[3]</a></th><td>Lossless</td><td>Yes</td><td>Screenshots, diagrams</td></tr><tr><th>WebP <a class="cite" href="#ref-4">[4]</a></th><td>Lossy / lossless</td><td>Yes</td><td>Web images</td></tr><tr><th>AVIF <a class="cite" href="#ref-5">[5]</a></th><td>Lossy / lossless</td><td>Yes</td><td>Web photos, HDR images</td></tr></tbody></table></div><p class="note">Actual compression efficiency depends on image content, encoder settings, quality targets and device support.</p></section><section id="cases"><h2>Practical Use Cases</h2><h3>Digital photography</h3><p>JPEG is useful when compatibility and manageable file sizes are important.</p><h3>Technical diagrams and screenshots</h3><p>PNG is useful when sharp text, exact pixel values or transparency must be preserved.</p><h3>Website images</h3><p>WebP and AVIF offer modern coding tools for reducing image transfer size. The choice should consider visual quality, decoding cost and compatibility.</p></section><section id="reflection"><h2>Learning Reflection</h2><p>Studying these formats shows that image compression is not simply about making a file smaller. The type of image and the need to preserve details affect the choice of format. Transform coding and predictive coding offer different ways to reduce redundancy. A useful comparison should consider both file size and reconstructed image quality.</p><p class="note">Suggested reflection — revise to match your own learning experience before submission.</p></section><section id="resources"><h2>Curated External Resources</h2><p class="metadata">Five technical and academic references · Two journal papers and three formal specifications.</p><ol class="resources"><li id="ref-1"><h3><a href="https://doi.org/10.1109/30.125072">The JPEG Still Picture Compression Standard</a></h3><p class="metadata">G. K. Wallace · IEEE · 1992</p><p><strong>Supported concept:</strong> JPEG workflow, DCT, quantization and entropy coding.</p><p><strong>Why read it:</strong> Understand how JPEG reduces image data and why quantization causes loss.</p></li><li id="ref-2"><h3><a href="https://doi.org/10.1109/T-C.1974.223784">Discrete Cosine Transform</a></h3><p class="metadata">N. Ahmed, T. Natarajan and K. R. Rao · IEEE · 1974</p><p><strong>Supported concept:</strong> Transform coding and energy compaction.</p><p><strong>Why read it:</strong> Learn the mathematical foundation of JPEG transform coding.</p></li><li id="ref-3"><h3><a href="https://www.rfc-editor.org/rfc/rfc2083">PNG (Portable Network Graphics) Specification Version 1.0</a></h3><p class="metadata">T. Boutell et al. · RFC 2083 · 1997</p><p><strong>Supported concept:</strong> Lossless filtering, DEFLATE and transparency.</p><p><strong>Why read it:</strong> Understand how PNG predicts pixel values and preserves the original image.</p></li><li id="ref-4"><h3><a href="https://www.rfc-editor.org/rfc/rfc9649">WebP Image Format</a></h3><p class="metadata">RFC 9649 · 2024</p><p><strong>Supported concept:</strong> WebP container, lossy and lossless coding, alpha and animation.</p><p><strong>Why read it:</strong> Learn the format structure and supported features.</p></li><li id="ref-5"><h3><a href="https://aomediacodec.github.io/av1-avif/">AV1 Image File Format (AVIF)</a></h3><p class="metadata">Alliance for Open Media · Official specification</p><p><strong>Supported concept:</strong> AV1-coded still images and image format features.</p><p><strong>Why read it:</strong> Understand the relationship between AV1 coding and AVIF image storage.</p></li></ol></section><section id="connections"><h2>Connections to Other Sections</h2><h3><a href="section-1.html">Section 1 — Compression Fundamentals</a></h3><p>Lossy and lossless coding, redundancy and entropy coding provide the foundation for image compression.</p><h3><a href="section-5.html">Section 5 — Comparison of Compression Technologies</a></h3><p>Image formats can be compared using file size, reconstruction quality, processing cost and compatibility.</p></section><section id="ai-use"><h2>AI and Source Use</h2><p>ChatGPT was used to organize the report, draft English text, create the workflow diagram and generate the synthetic JPEG example. Technical references are linked above. The example is not a published benchmark.</p></section></main>
+</div>
+<footer>Section 2 · Image Compression Technologies · <a href="#top">Back to top</a></footer>
+</div>
+</body>
+</html>
