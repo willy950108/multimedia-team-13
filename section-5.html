@@ -1,2 +1,168 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Comparison of Compression Technologies | Multimedia Compression</title><link rel="stylesheet" href="style.css"></head><body><main><nav aria-label="Team website"><a href="index.html">Home</a> · <a href="resources.html">Resources</a> · <a href="contributions.html">Team Contributions</a></nav><h1>Comparison of Compression Technologies</h1><p>This chapter is in progress.</p></main></body></html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="陳芷萱">
+<title>05 | Comparison of Compression Technologies</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; background: #f4f6f2; color: #192d29; }
+  * { box-sizing: border-box; }
+  body { margin: 0; line-height: 1.6; }
+  a { color: #075d50; text-underline-offset: .2em; }
+  a:hover { text-decoration-thickness: .15em; }
+  :focus-visible { outline: 3px solid #c1621e; outline-offset: 4px; }
+  .wrap { width: min(100% - 2rem, 66rem); margin-inline: auto; }
+  .hero { color: #f5faf7; background: #12332d; padding: clamp(2.4rem, 7vw, 5rem) 0 2.3rem; }
+  .hero-grid { display: grid; gap: 2rem; align-items: end; grid-template-columns: 1fr minmax(13rem, .34fr); }
+  .course { margin: 0 0 .8rem; color: #bbebcb; letter-spacing: .11em; font-size: .78rem; font-weight: 750; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.07; letter-spacing: -.035em; }
+  h1 { font-size: clamp(2.5rem, 6.5vw, 5.2rem); margin: 0; }
+  .intro { font-size: 1.08rem; color: #dcece3; margin-bottom: 0; }
+  .owner { border-left: 2px solid #93d7ad; padding-left: 1.1rem; margin: 0; }
+  .owner dt { color: #bce5cb; font-size: .82rem; }
+  .owner dd { margin: 0 0 .5rem; font-weight: 650; }
+  .navigation { background: #e2eee4; border-bottom: 1px solid #cbdacf; }
+  nav .wrap { display: flex; flex-wrap: wrap; column-gap: 1.3rem; row-gap: .3rem; padding-block: .8rem; font-size: .91rem; font-weight: 650; }
+  main { padding: 2rem 0 3rem; }
+  section { background: #fff; padding: clamp(1.1rem, 4vw, 2.3rem); border: 1px solid #d8e2d9; border-radius: 1rem; margin-bottom: 1.25rem; }
+  section:target { border-color: #20866e; }
+  h2 { margin: 0 0 1rem; font-size: clamp(1.8rem, 4vw, 2.75rem); }
+  h3 { font-size: 1.12rem; line-height: 1.3; margin: 0 0 .35rem; }
+  p { margin: .7rem 0; }
+  section > :last-child { margin-bottom: 0; }
+  .formula, .calculation { background: #edf5ec; border-radius: .75rem; padding: 1rem; }
+  .formula { font-variant-numeric: tabular-nums; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; min-width: 35rem; max-width: 46rem; margin: 0 auto; }
+  figcaption, .note { color: #40584f; font-size: .91rem; margin-top: .7rem; }
+  .scroll-hint { display: none; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { padding: .7rem; text-align: left; vertical-align: top; border-bottom: 1px solid #d8e2d9; }
+  thead { background: #edf5ec; }
+  .slider { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; align-items: center; }
+  .slider input { grid-column: 1 / -1; accent-color: #13765f; width: 100%; margin: 0; }
+  .limits { display: flex; justify-content: space-between; font-size: .86rem; color: #40584f; }
+  .results, .samples, .cases { display: grid; gap: .75rem; }
+  .results { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); margin-bottom: 0; }
+  .results div { border-top: 1px solid #c3d8ca; padding-top: .55rem; }
+  .results dt { font-size: .87rem; }
+  .results dd { margin: 0; font-weight: 750; font-size: 1.38rem; font-variant-numeric: tabular-nums; }
+  .samples, .cases { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .sample, .case { border: 1px solid #d8e2d9; border-radius: .75rem; padding: .9rem; }
+  .sample p { margin: .2rem 0 .65rem; }
+  audio { display: block; width: 100%; }
+  .references { padding-left: 1.5rem; margin-bottom: 0; }
+  .references li { padding: .2rem 0 .65rem .2rem; }
+  .references p { margin: .2rem 0; }
+  .connection-title { font-weight: 700; }
+  footer { padding: 1rem 0 2rem; color: #40584f; font-size: .9rem; }
+  @media (max-width: 40rem) {
+    .hero-grid { grid-template-columns: 1fr; }
+    th, td { padding: .5rem; }
+    .scroll-hint { display: block; }
+  }
+
+  .hero h1 {font-size:clamp(2.5rem, 5.8vw, 4.75rem);}
+  .scroll {margin: .6rem 0;}
+  .scroll table {min-width: 34rem;}
+  caption {text-align:left; font-weight:650; padding-bottom:.55rem;}
+  .callout {background:#edf5ec; padding:.8rem 1rem; border-left:3px solid #13765f;}
+  .benchmark {display:grid; grid-template-columns:4.3rem minmax(0,1fr) 4.75rem; gap:.55rem; align-items:center;}
+  .track {display:block; height:1rem; background:#e2eee4;}
+  .bar {display:block; height:100%;}
+  .jpeg {width:100%; background:#526b62;}
+  .webp {width:75%; background:linear-gradient(to right,#13765f 88%,#93d7ad 88%);}
+  .demo .case img {display:block; width:100%; height:auto;}
+  .demo .case p {font-size:.86rem;}
+</style>
+</head>
+<body>
+<nav class="navigation" aria-label="Team website"><div class="wrap"><a href="index.html">Team Home</a><a href="resources.html">Resource Library</a><a href="contributions.html">Team Contributions</a></div></nav>
+<header class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="course">INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
+      <h1>Comparison of Compression Technologies</h1>
+      <p class="intro">How file size, quality, and compatibility affect the choice of image, video, and audio compression.</p>
+    </div>
+    <dl class="owner">
+      <dt>Section 05 author</dt><dd lang="zh-Hant">陳芷萱</dd>
+      
+    </dl>
+  </div>
+</header>
+<nav class="navigation" aria-label="On this page">
+  <div class="wrap">
+    <a href="#introduction">Core concepts</a><a href="#images">Images</a><a href="#image-demo">Image demo</a>
+    <a href="#video">Video</a><a href="#audio">Audio</a><a href="#selection">Format selection</a>
+    <a href="#resources">References</a><a href="#reflection">Reflection</a>
+  </div>
+</nav>
+<main class="wrap">
+  <section id="introduction" aria-labelledby="introduction-title"><h2 id="introduction-title">Introduction</h2>
+        <p>Multimedia compression makes images, video, and audio easier to store and transmit.
+        This section compares compression options within each type of media. The main questions
+        are how much data each option saves at acceptable quality, how much processing it requires,
+        and whether the target device can open or play the result.</p>
+        <div class="callout"><p><strong>How to compare fairly.</strong> Start with the same source.
+        Match output quality to compare file size or bitrate. Match bitrate to compare perceived
+        quality. For lossless formats, verify that the decoded pixels or audio samples match the original.</p></div></section>
+
+  <section id="images" aria-labelledby="images-title"><h2 id="images-title">Image Compression</h2><div class="scroll" tabindex="0" role="region" aria-label="Image formats for photos and graphics">
+        <table><caption>Image formats for photos and graphics</caption><thead><tr><th scope="col">Format</th><th scope="col">Size and quality</th><th scope="col">Compatibility and use</th></tr></thead>
+        <tbody><tr><th scope="row">JPEG</th><td>Lossy. Compact for photos. Strong compression can blur detail or create visible artifacts.</td><td>Widely supported. Good for sharing photos.</td></tr><tr><th scope="row">PNG</th><td>Lossless. Preserves sharp edges and supports transparency. Files can be larger for photos.</td><td>Widely supported. Useful for screenshots, logos, and diagrams.</td></tr><tr><th scope="row">WebP</th><td>Supports lossy and lossless compression, with transparency in both modes.</td><td>Useful for web photos and graphics. Check support in the target editor.</td></tr><tr><th scope="row">AVIF</th><td>Offers efficient compression and supports high dynamic range and transparency.</td><td>Useful for web photos. Check support in the target browser and workflow.</td></tr></tbody></table></div><p class="note">Sources <a class="cite" href="#ref-1" aria-label="Reference 1">[1]</a> <a class="cite" href="#ref-2" aria-label="Reference 2">[2]</a></p></section>
+
+  <section id="illustration" aria-labelledby="illustration-title"><h2 id="illustration-title">JPEG and WebP at Comparable Quality</h2>
+        <figure>
+            <div class="illustration benchmark" role="img" aria-label="Relative file size at equivalent SSIM. JPEG is 100 percent. WebP is 66 to 75 percent.">
+                <strong>JPEG</strong><div class="track"><span class="bar jpeg"></span></div><strong>100%</strong>
+                <strong>WebP</strong><div class="track"><span class="bar webp"></span></div><strong>66–75%</strong>
+            </div>
+            <figcaption><strong>Relative file size with JPEG set to 100%</strong>
+            Google reported that the average lossy WebP files were 25–34% smaller than JPEG files at
+            equivalent Structural Similarity Index (SSIM) scores in its tests. The lighter segment
+            marks the WebP range from 66% to 75% of the JPEG size. <a class="cite" href="#ref-2" aria-label="Reference 2">[2]</a></figcaption>
+        </figure></section>
+
+  <section id="image-demo">
+    <h2>Image compression demo</h2>
+    <p>All three versions use the same synthetic 900 × 500 waveform graphic. Select an image to inspect the small labels and the thin line at full size.</p>
+    <div class="cases demo"><article class="case"><h3>PNG source</h3><p>18.9 KiB</p><a href="assets/images/waveform.png"><img src="section-5-waveform.png" alt="PNG source version of the same synthetic waveform"></a></article><article class="case"><h3>JPEG</h3><p>21.2 KiB · 36.00 dB RGB PSNR · Quality 60</p><a href="assets/images/waveform.jpg"><img src="section-5-waveform.jpg" alt="JPEG version of the same synthetic waveform"></a></article><article class="case"><h3>WebP</h3><p>7.6 KiB · 35.98 dB RGB PSNR · Quality 25</p><a href="assets/images/waveform.webp"><img src="section-5-waveform.webp" alt="WebP version of the same synthetic waveform"></a></article></div>
+    <p class="note">JPEG uses Pillow quality 60. The WebP setting was selected from quality values 20–90 to match the JPEG’s RGB peak signal-to-noise ratio (PSNR) as closely as possible. Reported sizes include file overhead. PSNR measures pixel error, so two versions with similar scores can still look different. These measurements describe one test image. The published SSIM benchmark above uses a separate dataset and method.</p>
+  </section>
+  <section id="video" aria-labelledby="video-title"><h2 id="video-title">Video Compression</h2><div class="scroll" tabindex="0" role="region" aria-label="Video codecs for file delivery and streaming">
+        <table><caption>Video codecs for file delivery and streaming</caption><thead><tr><th scope="col">Codec</th><th scope="col">Bitrate and quality</th><th scope="col">Processing and playback</th></tr></thead>
+        <tbody><tr><th scope="row">H.264 / AVC</th><td>A common baseline for comparing bitrate at similar visual quality.</td><td>Broad playback support, especially in MP4.</td></tr><tr><th scope="row">H.265 / HEVC</th><td>Can reach similar quality at a lower bitrate than H.264.</td><td>Check whether the target device and browser can decode the chosen profile.</td></tr><tr><th scope="row">AV1</th><td>Can deliver similar quality at a lower bitrate than H.264.</td><td>Encoding time depends on the encoder and preset. Check hardware decoding on target devices.</td></tr></tbody></table></div><p class="note">Sources <a class="cite" href="#ref-3" aria-label="Reference 3">[3]</a> <a class="cite" href="#ref-4" aria-label="Reference 4">[4]</a></p>
+        <div class="callout"><p><strong>Test conditions.</strong> Use the same clip, resolution, and frame rate.
+        Record the bitrate needed to reach similar quality, along with the encoder, preset, hardware, and encoding time.</p></div></section>
+
+  <section id="audio" aria-labelledby="audio-title"><h2 id="audio-title">Audio Compression</h2><div class="scroll" tabindex="0" role="region" aria-label="Audio codecs for sharing, calls, and archiving">
+        <table><caption>Audio codecs for sharing, calls, and archiving</caption><thead><tr><th scope="col">Codec</th><th scope="col">Size and fidelity</th><th scope="col">Compatibility and use</th></tr></thead>
+        <tbody><tr><th scope="row">MP3</th><td>Lossy. File size mainly depends on average bitrate and duration.</td><td>Widely supported, including many older players.</td></tr><tr><th scope="row">AAC</th><td>Lossy. Can provide good sound quality at modest bitrates.</td><td>Common in MP4 video and streaming.</td></tr><tr><th scope="row">Opus</th><td>Lossy. Designed for low delay in speech and music applications.</td><td>Useful for live calls and other real-time audio.</td></tr><tr><th scope="row">FLAC</th><td>Lossless. Restores the original PCM samples exactly.</td><td>Useful for preserving master recordings. Check player support when sharing.</td></tr></tbody></table></div><p class="note">Sources <a class="cite" href="#ref-5" aria-label="Reference 5">[5]</a></p>
+        <p>Compare MP3, AAC, and Opus by listening to the same recording at the same average bitrate.
+        Keep the sample rate and channel count fixed. For FLAC, report the file size and verify exact sample recovery.</p></section>
+
+  <section id="selection" aria-labelledby="selection-title"><h2 id="selection-title">Practical Format Selection</h2><div class="scroll" tabindex="0" role="region" aria-label="Recommended choices by task">
+        <table><caption>Recommended choices by task</caption><thead><tr><th scope="col">Task</th><th scope="col">Suggested choice</th><th scope="col">Reason</th></tr></thead>
+        <tbody><tr><th scope="row">Store a screenshot with small text</th><td>PNG</td><td>Keeps fine text and hard edges intact.</td></tr><tr><th scope="row">Reduce web photo download size</th><td>WebP or AVIF</td><td>Can reduce transfer size while preserving acceptable visual quality.</td></tr><tr><th scope="row">Share a class video</th><td>H.264 with AAC in MP4</td><td>Plays on a wide range of devices.</td></tr><tr><th scope="row">Send audio in a live call</th><td>Opus</td><td>Low coding delay suits real-time speech.</td></tr><tr><th scope="row">Archive a master recording</th><td>FLAC</td><td>Preserves the original audio samples exactly.</td></tr></tbody></table></div><p class="note">Sources <a class="cite" href="#ref-1" aria-label="Reference 1">[1]</a> <a class="cite" href="#ref-2" aria-label="Reference 2">[2]</a> <a class="cite" href="#ref-3" aria-label="Reference 3">[3]</a> <a class="cite" href="#ref-5" aria-label="Reference 5">[5]</a></p></section>
+
+  <section id="connections">
+    <h2>Connections to other sections</h2>
+    <p><a href="section-4.html">Section 4 · Audio Compression Technologies</a> explains how the audio codecs compared here work.</p>
+    <p><a href="section-6.html">Section 6 · Applications and Emerging Developments</a> applies compression choices to delivery and streaming.</p>
+  </section>
+  <section id="reflection" aria-labelledby="reflection-title"><h2 id="reflection-title">Learning Reflection</h2>
+        <p>I learned why the test conditions matter when comparing compression formats. For example,
+        comparing JPEG and WebP at the same quality slider setting can be misleading because the two
+        encoders use different scales. A quality measure such as SSIM gives a common basis for comparison.
+        For an audio archive, the more important requirement is whether the original samples can be recovered exactly.</p></section>
+
+  <section id="resources" aria-labelledby="resources-title"><h2 id="resources-title">Curated External Resources</h2><p class="note">Five references for the comparison tables and benchmark.</p><ol class="references"><li id="ref-1"><h3><a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types">Image File Type and Format Guide</a></h3><p class="metadata">MDN Web Docs · Technical guide</p><p>Explains image compression modes, transparency, and format support for JPEG, PNG, WebP, and AVIF.</p></li><li id="ref-2"><h3><a href="https://developers.google.com/speed/webp/docs/webp_study">WebP Compression Study</a></h3><p class="metadata">Google for Developers · Benchmark study</p><p>Compares WebP and JPEG at similar SSIM scores and reports the corresponding file-size savings.</p></li><li id="ref-3"><h3><a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Video_codecs">Web Video Codec Guide</a></h3><p class="metadata">MDN Web Docs · Technical guide</p><p>Compares H.264, HEVC, and AV1 and explains container and browser compatibility.</p></li><li id="ref-4"><h3><a href="https://www.compression.ru/video/codec_comparison/2021/MSU_Codecs_Comparison_2021_Part3_4K_free.pdf">MSU Video Codecs Comparison 2021, Part III</a></h3><p class="metadata">MSU Graphics &amp; Media Lab · Technical benchmark report</p><p>Measures bitrate and encoding time across encoder implementations on 4K 8-bit and 10-bit content.</p></li><li id="ref-5"><h3><a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Audio_codecs">Web Audio Codec Guide</a></h3><p class="metadata">MDN Web Docs · Technical guide</p><p>Explains MP3, AAC, Opus, and FLAC, including fidelity, latency, and playback considerations.</p></li></ol></section>
+
+  <section id="ai-use" aria-labelledby="ai-use-title"><h2 id="ai-use-title">AI and Source Use</h2><p>ChatGPT helped organize the comparisons, draft the English text, and format the page. The waveform graphic was generated for this demo. File sizes and PSNR scores were measured from the encoded files. The numbered citations identify the sources used for technical claims.</p></section>
+</main>
+<footer class="wrap"><p><span lang="zh-Hant">陳芷萱</span> · Section 05 · Multimedia Compression</p></footer>
+</body>
+</html>
