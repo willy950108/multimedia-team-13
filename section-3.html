@@ -21,7 +21,7 @@
 <li><a href="https://aomedia.org/specifications/av1/">AV1 Video Codec</a>。Alliance for Open Media，官方規格入口。開啟 Bitstream and Decoding Process Specification，搜尋 superblock，可對照 AV1 的區塊結構與表格。</li>
 <li><a href="https://www.rfc-editor.org/rfc/rfc7742">WebRTC Video Processing and Codec Requirements</a>。A. B. Roach，RFC 7742（2016）。第 5 節列出必須實作的編碼，適合查證通話案例。</li>
 <li><a href="https://www.rfc-editor.org/rfc/rfc8216">HTTP Live Streaming</a>。R. Pantos、W. May，RFC 8216（2017）。查看第 4.3.4.2 節的 BANDWIDTH 與 AVERAGE-BANDWIDTH，可學會辨認串流版本標示的峰值與平均頻寬。</li></ol>
-<h2>個人反思</h2><p>〔請依自己的操作經驗完成：球移到哪裡時預測最好？若球的亮度也改變，你原先的想法要怎麼修正？選一項技術主張，寫出你親自核對的規格與段落。〕</p>
+<section lang="en"><h2>Personal Reflection</h2><p>I learned that even when the ball&rsquo;s position is predicted correctly, there can still be a residual. In my drawing, the ball is brighter in the actual frame. The actual pixel value is 106, while the predicted value for the same pixel is 100, so the residual is +6.</p></section>
 <h2>AI 與資料使用</h2><p>本頁使用 OpenAI Codex 協助整理規格來源、撰寫解說與製作互動示意圖草稿。圖一依影格間預測原理簡化設計，方格代表示意位移。The author drew the three-frame illustration and labeled the example residual. 〔作者完成後請補上親自查核的內容。〕</p></main>
 <script>
 const slider = document.querySelector('#shift');
@@ -32,6 +32,7 @@ slider.addEventListener('input', () => {
   document.querySelector('#feedback').textContent = distance === 3 ? '球的位置對齊了！如果顏色也一樣，這個示意區塊的殘差就是零。' : '還差 ' + Math.abs(3 - distance) + ' 格，再比較目前影格與預測。';
 });
 </script></html>
+
 
 
 
