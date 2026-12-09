@@ -6,7 +6,12 @@
 <h2>球往右移，需要重傳整張畫面嗎？</h2><p>攝影機固定拍著球場。下一格裡，球移動了，草地卻幾乎一樣。編碼器可以把畫面分成區塊，到已重建的參考影格尋找相似區塊。尋找合適位移叫<strong>運動估計</strong>；依位移取出參考像素、拼出預測畫面叫<strong>運動補償</strong>。解碼器收到參考資訊與運動向量，就能做出同一份預測。</p>
 <figure><figcaption>圖一　用參考影格預測球的位置（示意圖草稿）</figcaption><p>參考影格</p><div class="track"><i class="ball" style="left:10%"></i></div><p>目前影格</p><div class="track"><i class="ball" style="left:calc(10% + 75px)"></i></div><p>你的預測</p><div class="track"><i id="ball" class="ball" style="left:10%"></i></div><label>向右移 <input id="shift" type="range" min="0" max="4" value="0"> <output id="steps">0</output> 格</label><p id="feedback" aria-live="polite">比較下方兩列，試著讓球對齊。</p></figure>
 <p>即使球的位置抓對了，光線也可能改變。若球上一個像素的預測亮度是 100，實際亮度是 106，兩者相減得到的 <strong>+6 就是殘差</strong>。編碼器通常會對殘差做轉換、量化和熵編碼。若解碼後的修正量只剩 +5，重建亮度就是 105。這個少掉的亮度單位，正好連到<a href="section-1.html">第一章的量化與有損壓縮</a>。</p>
-<h2>I、P、B 如何借用畫面？</h2><p>以 H.264 常見的簡化說法來看，I 使用同一張畫面內的資訊預測；P 可從一組參考影格預測；B 可以從兩組參考影格取樣並組合。P 和 B 裡也能有採用畫面內預測的區塊。若顯示順序是 I₀、B₁、P₂，而 B₁ 用到 P₂，解碼器就得先重建 P₂，再重建 B₁。這也說明了為什麼影片的解碼順序和播放順序可能不同。</p>
+<figure lang="en" style="background:#fff;color:#182f32">
+<div style="position:relative;width:100%;aspect-ratio:1.86;overflow:hidden">
+<img src="motion-prediction.jpg" alt="Three five-cell rows show the reference ball in cell one and the predicted and actual balls in cell four. The actual ball is lighter, with an example pixel residual of 106 minus 100, or plus 6." style="position:absolute;left:50%;top:50%;height:186%;max-width:none;transform:translate(-50%,-50%) rotate(-90deg)">
+</div>
+<figcaption><strong>Hand-drawn illustration of motion prediction and residuals.</strong> The ball moves three cells to the right. The predicted and actual positions match, but one example pixel is brighter in the actual frame. The residual is 106 − 100 = +6. Illustration by 曾明威.</figcaption>
+</figure><h2>I、P、B 如何借用畫面？</h2><p>以 H.264 常見的簡化說法來看，I 使用同一張畫面內的資訊預測；P 可從一組參考影格預測；B 可以從兩組參考影格取樣並組合。P 和 B 裡也能有採用畫面內預測的區塊。若顯示順序是 I₀、B₁、P₂，而 B₁ 用到 P₂，解碼器就得先重建 P₂，再重建 B₁。這也說明了為什麼影片的解碼順序和播放順序可能不同。</p>
 <h2>三種編碼標準怎麼比較？</h2><table><tr><th>標準</th><th>讀規格時可以比較的設計</th></tr><tr><td>H.264／AVC [1]</td><td>以巨集區塊為基本架構，可再切分做運動預測。</td></tr><tr><td>H.265／HEVC [2]</td><td>以編碼樹單元組織畫面，可依局部細節遞迴分割。</td></tr><tr><td>AV1 [3]</td><td>以超級區塊組織畫面，支援多種分割形狀與複合預測。</td></tr></table><p>大片天空與快速移動的人群適合的分割方式可能不同。比較壓縮效率時，要固定片源、解析度和影格率，再看達到相近畫質所需的位元率，也要記錄編碼設定。</p>
 <h2>同樣的技術，兩種實際需求</h2><p><b>WebRTC 視訊通話。</b> 通話雙方要能解讀對方送來的資料。RFC 7742 第 5 節規定 WebRTC 瀏覽器必須實作 VP8 與 H.264 Constrained Baseline。這項要求讓不同瀏覽器有共同的編碼選項。[4]</p><p><b>HLS 影音串流。</b> 同一段影片可準備多個版本，播放器根據可用頻寬選取適合的版本。平均位元率代表每秒使用的位元數。平均 4 Mb/s 的純影片播放 10 秒約需 40 Mb，也就是 5 MB，未計聲音和封裝。網路變慢時如何選擇下一段，可接著看<a href="section-6.html">第六章的自適應位元率串流</a>。[5]</p>
 <details><summary>練習：如果影片長度加倍，平均位元率保持一樣，資料量會怎樣？</summary><p>資料量也會加倍。4 Mb/s × 20 秒 ÷ 8 = 10 MB。注意小寫 b 是 bit，大寫 B 是 byte。</p></details>
@@ -17,7 +22,7 @@
 <li><a href="https://www.rfc-editor.org/rfc/rfc7742">WebRTC Video Processing and Codec Requirements</a>。A. B. Roach，RFC 7742（2016）。第 5 節列出必須實作的編碼，適合查證通話案例。</li>
 <li><a href="https://www.rfc-editor.org/rfc/rfc8216">HTTP Live Streaming</a>。R. Pantos、W. May，RFC 8216（2017）。查看第 4.3.4.2 節的 BANDWIDTH 與 AVERAGE-BANDWIDTH，可學會辨認串流版本標示的峰值與平均頻寬。</li></ol>
 <h2>個人反思</h2><p>〔請依自己的操作經驗完成：球移到哪裡時預測最好？若球的亮度也改變，你原先的想法要怎麼修正？選一項技術主張，寫出你親自核對的規格與段落。〕</p>
-<h2>AI 與資料使用</h2><p>本頁使用 OpenAI Codex 協助整理規格來源、撰寫解說與製作互動示意圖草稿。圖一依影格間預測原理簡化設計，方格代表示意位移。〔作者完成後請補上親自查核的內容及自行繪製或修改圖示的部分。〕</p></main>
+<h2>AI 與資料使用</h2><p>本頁使用 OpenAI Codex 協助整理規格來源、撰寫解說與製作互動示意圖草稿。圖一依影格間預測原理簡化設計，方格代表示意位移。The author drew the three-frame illustration and labeled the example residual. 〔作者完成後請補上親自查核的內容。〕</p></main>
 <script>
 const slider = document.querySelector('#shift');
 slider.addEventListener('input', () => {
@@ -27,6 +32,7 @@ slider.addEventListener('input', () => {
   document.querySelector('#feedback').textContent = distance === 3 ? '球的位置對齊了！如果顏色也一樣，這個示意區塊的殘差就是零。' : '還差 ' + Math.abs(3 - distance) + ' 格，再比較目前影格與預測。';
 });
 </script></html>
+
 
 
 
