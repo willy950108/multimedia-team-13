@@ -127,7 +127,7 @@
 @media (max-width:465px){.s6-chart{--s6-label:59px;--s6-value:45px;padding:13px}.s6-row b,.s6-row span{display:block;line-height:1.2}.s6-row strong{font-size:.88rem}.s6-row,.s6-row i:after{min-height:50px}.s6-axis span:nth-child(2){font-size:0}.s6-axis span:nth-child(2):after{content:'4 s';font-size:.85rem}}
 @media print{.s6-chart{print-color-adjust:exact}.s6-lab,.s6-closing{break-inside:avoid}}
 </style>
-<link rel="stylesheet" href="edition.css"/><script defer src="edition.js"></script></head>
+<link rel="stylesheet" href="edition.css?view=original"/><script defer src="edition.js?view=original"></script></head>
 <body class="hub-site hub-section-6" id="top"><a class="hub-skip" href="#main">Skip to content</a><div aria-label="Site and chapters" class="hub-bar" role="navigation">
 <div class="hub-inner"><a aria-label="Team 13 home" class="hub-home" href="index.html">
 <svg aria-hidden="true" fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" viewbox="0 0 30 30" width="30"><path d="M3 13v4M9 7v16M15 3v24M21 10v10M27 13v4"></path></svg><span>Team 13</span></a>
@@ -145,7 +145,12 @@
 <p class="metadata">Introduction to Multimedia Communications</p>
 </header>
 <main id="main">
-<div class="ed-tools"><span><b>06</b>　Streaming</span><div class="ed-owner"><span class="hub-person"><span class="hub-id" data-owner="6">1133729</span> <span lang="zh-Hant">董庭妃</span></span></div><button type="button" id="ed-start">Present</button></div><section class="live-demo" id="live-demo">
+<div class="ed-tools"><span><b>06</b>　Streaming</span><div class="ed-owner"><span class="hub-person"><span class="hub-id" data-owner="6">1133729</span> <span lang="zh-Hant">董庭妃</span></span></div>
+<div class="ed-jump"><button type="button" id="ed-prev" aria-label="Previous topic" title="Previous topic (←)">←</button>
+<select id="ed-topic" aria-label="Go to topic"></select>
+<button type="button" id="ed-next" aria-label="Next topic" title="Next topic (→)">→</button></div>
+<button type="button" id="ed-demo" aria-expanded="false" aria-controls="live-demo">Demo</button>
+<button type="button" id="ed-start">Present</button></div><div class="ed-title" role="heading" aria-level="1">Applications and Emerging Developments</div><section class="live-demo" id="live-demo">
 <h2>Why does a video get blurry instead of stopping?</h2>
 <p class="s6-intro">You have <b>4 seconds</b> of video ready to play. Can the next 4-second segment arrive in time?</p>
 <div class="s6-lab">
@@ -380,5 +385,19 @@
 <a class="back-top" href="#top">Back to top</a>
 </footer>
 </div>
-<div aria-label="End of chapter" class="hub-bottom" role="navigation"><a href="section-5.html"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 20 20" width="20"><path d="M17 10H3m6-6-6 6 6 6"></path></svg>05 · Comparison</a><a href="#top">Top ↑</a><a href="index.html">Home<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 20 20" width="20"><path d="M3 10h14m-6-6 6 6-6 6"></path></svg></a></div></body>
+<div aria-label="End of chapter" class="hub-bottom" role="navigation"><a href="section-5.html"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 20 20" width="20"><path d="M17 10H3m6-6-6 6 6 6"></path></svg>05 · Comparison</a><a href="#top">Top ↑</a><a href="index.html">Home<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 20 20" width="20"><path d="M3 10h14m-6-6 6 6-6 6"></path></svg></a></div><template data-wording="introduction" data-position="1">Multimedia compression reduces the size of images, audio, and video. It makes multimedia content easier to store and transmit. It is widely used in websites, video streaming, mobile devices, and real-time communication.</template><template data-wording="abr" data-position="1">Adaptive Bitrate Streaming (ABR) adjusts video quality according to network conditions and buffer status.</template><template data-wording="abr" data-position="2">The same video is encoded at different bitrates and divided into segments. When the network becomes slower, the player selects a lower-bitrate version. When the network improves, it can switch to a higher-quality version.</template><template data-wording="abr" data-position="3">This process helps reduce buffering and maintain smooth playback. HLS provides playlists and bitrate variants; the player’s adaptation strategy may vary. <a aria-label="Reference 2" class="cite" href="#ref-2">[2]</a></template><template data-wording="illustration" data-position="2">The drawing is a simplified overview. Resolution labels are examples, not bitrate values; actual bitrates depend on encoding settings.</template><template data-wording="comparison" data-position="2">
+<table>
+<caption>Technologies, benefits, and practical limits</caption>
+<thead><tr><th scope="col">Application</th><th scope="col">Technology</th><th scope="col">Advantage</th><th scope="col">Limitation</th></tr></thead>
+<tbody>
+<tr><th scope="row">Web delivery <a aria-label="Reference 1" class="cite" href="#ref-1">[1]</a></th><td>JPEG, WebP, AVIF</td><td>Faster loading</td><td>Format compatibility</td></tr>
+<tr><th scope="row">Video streaming <a aria-label="Reference 2" class="cite" href="#ref-2">[2]</a> <a aria-label="Reference 4" class="cite" href="#ref-4">[4]</a></th><td>H.264, HEVC, AV1; ABR delivery</td><td>Smoother playback</td><td>Network instability</td></tr>
+<tr><th scope="row">Mobile usage <a aria-label="Reference 4" class="cite" href="#ref-4">[4]</a></th><td>H.264, HEVC, AV1</td><td>Lower data usage</td><td>Device decoding support</td></tr>
+<tr><th scope="row">Real-time communication <a aria-label="Reference 3" class="cite" href="#ref-3">[3]</a></th><td>WebRTC with VP8 or H.264</td><td>Low latency</td><td>Network congestion</td></tr>
+</tbody>
+</table>
+</template><template data-wording="comparison" data-position="3">Codecs compress media; ABR is a delivery strategy, and WebRTC is a communication framework. Results depend on implementation and network conditions.</template><template data-wording="cases" data-position="1">
+<h3>Netflix AV1 Streaming</h3>
+<p>Netflix introduced AV1 streaming on Android devices in 2020 and expanded it to compatible televisions in 2021. AV1 improves compression efficiency and helps reduce video transmission requirements. <a aria-label="Reference 4" class="cite" href="#ref-4">[4]</a></p>
+</template><template data-wording="developments" data-position="1">New video codecs aim to improve compression efficiency while maintaining video quality. AV1 is already used by commercial streaming services such as Netflix. AOMedia’s AV2 version 1.0.0 specification is dated 28 May 2026. Device compatibility and processing requirements must also be considered when selecting a codec. <a aria-label="Reference 4" class="cite" href="#ref-4">[4]</a> <a aria-label="Reference 5" class="cite" href="#ref-5">[5]</a></template></body>
 </html>

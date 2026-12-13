@@ -104,7 +104,7 @@
     .wave-toolbar {font-size:.9rem}
   }
 </style>
-<link rel="stylesheet" href="edition.css"/><script defer src="edition.js"></script></head>
+<link rel="stylesheet" href="edition.css?view=original"/><script defer src="edition.js?view=original"></script></head>
 <body class="hub-site hub-section-5" id="top"><a class="hub-skip" href="#main">Skip to content</a><div aria-label="Site and chapters" class="hub-bar" role="navigation">
 <div class="hub-inner"><a aria-label="Team 13 home" class="hub-home" href="index.html">
 <svg aria-hidden="true" fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" viewbox="0 0 30 30" width="30"><path d="M3 13v4M9 7v16M15 3v24M21 10v10M27 13v4"></path></svg><span>Team 13</span></a>
@@ -132,7 +132,12 @@
 </div>
 </nav>
 <main class="wrap" id="main">
-<div class="ed-tools"><span><b>05</b>　Comparison</span><div class="ed-owner"><span class="hub-person"><span class="hub-id" data-owner="5">1131318</span> <span lang="zh-Hant">陳芷萱</span></span></div><button type="button" id="ed-start">Present</button></div><section class="live-demo" id="live-demo">
+<div class="ed-tools"><span><b>05</b>　Comparison</span><div class="ed-owner"><span class="hub-person"><span class="hub-id" data-owner="5">1131318</span> <span lang="zh-Hant">陳芷萱</span></span></div>
+<div class="ed-jump"><button type="button" id="ed-prev" aria-label="Previous topic" title="Previous topic (←)">←</button>
+<select id="ed-topic" aria-label="Go to topic"></select>
+<button type="button" id="ed-next" aria-label="Next topic" title="Next topic (→)">→</button></div>
+<button type="button" id="ed-demo" aria-expanded="false" aria-controls="live-demo">Demo</button>
+<button type="button" id="ed-start">Present</button></div><div class="ed-title" role="heading" aria-level="1">Comparison of Compression Technologies</div><section class="live-demo" id="live-demo">
 <h2>Which file would you send?</h2>
 <p>Switch formats to compare the same graph. Magnify the axis labels and look for changes around the edges.</p>
 <div class="wave-lab">
@@ -238,5 +243,5 @@
 })();
 </script>
 <footer class="wrap"><p><span lang="zh-Hant"><span class="hub-person"><span class="hub-id" data-owner="5">1131318</span> <span lang="zh-Hant">陳芷萱</span></span></span> · Section 05 · Multimedia Compression</p></footer>
-<div aria-label="End of chapter" class="hub-bottom" role="navigation"><a href="section-4.html"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 20 20" width="20"><path d="M17 10H3m6-6-6 6 6 6"></path></svg>04 · Audio</a><a href="#top">Top ↑</a><a href="section-6.html">06 · Applications<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 20 20" width="20"><path d="M3 10h14m-6-6 6 6-6 6"></path></svg></a></div></body>
+<div aria-label="End of chapter" class="hub-bottom" role="navigation"><a href="section-4.html"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 20 20" width="20"><path d="M17 10H3m6-6-6 6 6 6"></path></svg>04 · Audio</a><a href="#top">Top ↑</a><a href="section-6.html">06 · Applications<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 20 20" width="20"><path d="M3 10h14m-6-6 6 6-6 6"></path></svg></a></div><template data-wording="image-demo" data-position="3">JPEG uses Pillow quality 60. The WebP setting was selected from quality values 20–90 to match the JPEG’s RGB peak signal-to-noise ratio (PSNR) as closely as possible. Reported sizes include file overhead. PSNR measures pixel error, so two versions with similar scores can still look different. These measurements describe one test image. The published SSIM benchmark above uses a separate dataset and method.</template></body>
 </html>

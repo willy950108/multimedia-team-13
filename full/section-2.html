@@ -109,7 +109,7 @@
 #live-demo .jpg-detail{margin:10px 0 0;color:#3e5f55;font:500 16px/1.4 system-ui}
 @media(max-width:590px){#live-demo .jpg-picks{gap:5px}#live-demo .jpg-picks button{padding:6px 9px;font-size:14px}#live-demo .jpg-set{gap:8px}#live-demo .jpg-set figcaption{font-size:14px;display:block}#live-demo .jpg-take{font-size:16px}}
 </style>
-<link rel="stylesheet" href="edition.css"/><script defer src="edition.js"></script></head>
+<link rel="stylesheet" href="edition.css?view=original"/><script defer src="edition.js?view=original"></script></head>
 <body class="hub-site hub-section-2" id="top"><a class="hub-skip" href="#main">Skip to content</a><div aria-label="Site and chapters" class="hub-bar" role="navigation">
 <div class="hub-inner"><a aria-label="Team 13 home" class="hub-home" href="index.html">
 <svg aria-hidden="true" fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" viewbox="0 0 30 30" width="30"><path d="M3 13v4M9 7v16M15 3v24M21 10v10M27 13v4"></path></svg><span>Team 13</span></a>
@@ -125,7 +125,12 @@
 <p class="metadata">Introduction to Multimedia Communications</p>
 </header>
 <main id="main">
-<div class="ed-tools"><span><b>02</b>　Image</span><div class="ed-owner"><span class="hub-person"><span class="hub-id" data-owner="2">1133707</span> <span lang="zh-Hant">王文軒</span></span></div><button type="button" id="ed-start">Present</button></div><section class="live-demo" id="live-demo">
+<div class="ed-tools"><span><b>02</b>　Image</span><div class="ed-owner"><span class="hub-person"><span class="hub-id" data-owner="2">1133707</span> <span lang="zh-Hant">王文軒</span></span></div>
+<div class="ed-jump"><button type="button" id="ed-prev" aria-label="Previous topic" title="Previous topic (←)">←</button>
+<select id="ed-topic" aria-label="Go to topic"></select>
+<button type="button" id="ed-next" aria-label="Next topic" title="Next topic (→)">→</button></div>
+<button type="button" id="ed-demo" aria-expanded="false" aria-controls="live-demo">Demo</button>
+<button type="button" id="ed-start">Present</button></div><div class="ed-title" role="heading" aria-level="1">Image Compression Technologies</div><section class="live-demo" id="live-demo">
 <h2>What did the smaller JPEG lose?</h2>
 <div class="jpg-picks" role="group" aria-label="Compare the same region in both images">
 <button type="button" data-spot="all" aria-pressed="true">Full image</button>
@@ -177,5 +182,5 @@
   });
 })();
 </script>
-</body>
+<template data-wording="jpeg" data-position="1">Typical lossy JPEG divides image components into 8 × 8 blocks and applies the Discrete Cosine Transform (DCT). The DCT converts spatial pixel values into frequency coefficients. Quantization rounds the coefficients, often reducing fine details and producing more zeros. Entropy coding then represents the remaining data efficiently. <a class="cite" href="#ref-1">[1]</a> <a class="cite" href="#ref-2">[2]</a></template><template data-wording="jpeg" data-position="2"><p><strong>Key principle:</strong> Stronger quantization usually reduces file size but increases reconstruction error. The DCT itself is not the main source of intentional information loss.</p></template><template data-wording="prediction" data-position="2">PNG uses reversible row filters to predict pixel bytes from neighboring bytes. The residuals are compressed using DEFLATE. The original pixel values can be recovered exactly. <a class="cite" href="#ref-3">[3]</a></template><template data-wording="cases" data-position="2">JPEG is useful when compatibility and manageable file sizes are important.</template><template data-wording="cases" data-position="4">PNG is useful when sharp text, exact pixel values or transparency must be preserved.</template><template data-wording="cases" data-position="6">WebP and AVIF offer modern coding tools for reducing image transfer size. The choice should consider visual quality, decoding cost and compatibility.</template></body>
 </html>
