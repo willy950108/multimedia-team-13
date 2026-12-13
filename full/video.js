@@ -49,7 +49,7 @@ function render(scroll=false,write=true){
  document.body.classList.toggle('showing',show);
  scenes.forEach((s,j)=>s.hidden=show&&j!==index);
  set('#present',show?msg('Exit','離開'):msg('Present','上台模式'));
- set('#counter','0'+(index+1)+' / 04');set('#cue',['0:00–0:35','0:35–1:05','1:05–1:25','1:25–1:40'][index]);
+ set('#counter','0'+(index+1)+' / 04');
  $('#prev').disabled=!index;$('#next').disabled=index===3;
  if(write){
   const target=new URL(location.href);
