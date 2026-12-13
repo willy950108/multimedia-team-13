@@ -1,7 +1,114 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/><title>03 · Video Compression Technologies | Multimedia Compression</title>
 <link href="hub.css" rel="stylesheet"/><script defer="" src="hub.js"></script>
-<link rel="stylesheet" href="video.css"/><script defer src="video.js"></script><link rel="stylesheet" href="edition.css"/><script defer src="edition.js"></script></head>
+<link rel="stylesheet" href="video.css"/><script defer src="video.js"></script><link rel="stylesheet" href="edition.css"/><script defer src="edition.js"></script><style id="work-notes-style">
+/* Chapter attribution. Styles apply only to the two columns. */
+#main .work-notes {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin:18px 0 4px;
+  padding:0;
+  text-align:left;
+  container-type:inline-size;
+  break-inside:avoid;
+}
+#main .work-notes .work-panel {
+  --accent:#155747;
+  --soft:#d6eadd;
+  --edge:#cce2d5;
+  --body:#213f34;
+  box-sizing:border-box;
+  min-width:0;
+  margin:0;
+  padding:clamp(17px,2.45cqi,26px);
+  border:1px solid var(--edge);
+  background:#eaf5ec;
+  border-radius:15px;
+  color:var(--body);
+  box-shadow:none;
+}
+#main .work-notes .work-aid {
+  --accent:#3e5262;
+  --soft:#e0e6ec;
+  --edge:#dce3e8;
+  --body:#303f4c;
+  background:#f2f5f7;
+}
+#main .work-notes .work-panel .work-label {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0;
+  padding:0;
+  border:0;
+  color:var(--accent);
+  font:700 clamp(17px,2.22cqi,21px)/1.25 var(--hub-font);
+  letter-spacing:-.022em;
+  text-transform:none;
+  text-wrap:balance;
+}
+#main .work-notes .work-label .work-icon {
+  flex:0 0 34px;
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  background:var(--soft);
+}
+#main .work-notes .work-icon svg{
+  box-sizing:content-box;
+  display:block;
+  width:20px;
+  min-width:0;
+  height:20px;
+  color:inherit;
+  margin:0;
+  padding:0;
+  background:transparent;
+  border:0;
+}
+#main .work-notes .work-panel .work-by {
+  display:block;
+  padding:0;
+  margin:15px 0 7px;
+  color:var(--accent);
+  font:650 clamp(14px,1.65cqi,16px)/1.5 var(--hub-font);
+  letter-spacing:.005em;
+}
+#main .work-notes .work-by .hub-person{color:inherit;font:inherit;gap:.5em}
+#main .work-notes .work-panel .work-copy {
+  font:400 clamp(16px,1.85cqi,18px)/1.58 var(--hub-font);
+  color:var(--body);
+  padding:0;
+  margin:0;
+  letter-spacing:0;
+  max-width:none;
+  text-wrap:pretty;
+  overflow-wrap:break-word;
+}
+#main .work-notes .work-panel .work-copy a {
+  font:inherit;
+  color:var(--accent);
+  font-weight:600;
+  text-decoration:underline;
+  text-decoration-color:currentColor;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+#main .work-notes .work-panel .work-copy a:hover {text-decoration-thickness:2px}
+#main .work-notes .work-panel .work-copy [lang=zh-Hant] {line-height:1.75}
+#main #ai-use.work-main-title{scroll-margin-top:22px;margin:28px 0 0}
+@media(max-width:740px){
+  #main .work-notes {grid-template-columns:minmax(0,1fr);gap:12px}
+  #main .work-notes .work-panel .work-by{margin:12px 0 5px}
+}
+@media print{
+  #main .work-notes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #main .work-notes .work-panel{padding:12px}
+}
+</style></head>
 <body class="hub-site hub-section-3" id="top"><a class="hub-skip" href="#main">Skip to content</a><div aria-label="Site and chapters" class="hub-bar" role="navigation">
 <div class="hub-inner"><a aria-label="Team 13 home" class="hub-home" href="index.html">
 <svg aria-hidden="true" fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" viewbox="0 0 30 30" width="30"><path d="M3 13v4M9 7v16M15 3v24M21 10v10M27 13v4"></path></svg><span>Team 13</span></a>
@@ -117,7 +224,18 @@
 <section id="reflection" class="read notes"><h2><span lang="en" class="en">Reflection</span><span lang="zh-Hant" class="zh">學習反思</span></h2>
  <p><span lang="en" class="en">The drawing shows why a good motion match can still leave an error. Both balls occupy the fourth cell, yet a pixel in the actual ball is brighter. Changing only its brightness makes the residual change even while the ball stays still. A cut from the field to a classroom presents another problem. Few blocks from the field match the classroom, so predicting from the field may cost more than coding new blocks directly.</span><span lang="zh-Hant" class="zh">圖裡兩顆球對準了第 4 格，實際的球卻比較亮。即使完全不動球，只調亮度也會改變殘差。換一種情境，如果畫面從球場突然切到教室，上一張畫面很難提供相似區塊，硬要參考它反而可能更花空間。</span></p>
  <p><span lang="en" class="en">Compatibility also matters. Section 5 of RFC 7742 requires WebRTC browsers to support two video codecs. A small stream is useful only if the other participant can decode it. That is a reason to check the audience’s devices before choosing an encoder.</span><span lang="zh-Hant" class="zh">相容性也影響選擇。RFC 7742 第 5 節要求 WebRTC 瀏覽器支援兩種編碼。對方能解碼，小檔案才有意義，所以選擇編碼時也要考慮收看者的裝置。</span> <a class="ref" href="#ref-4">[4]</a></p>
- <h3><span lang="en" class="en">AI and source use</span><span lang="zh-Hant" class="zh">AI 與資料使用說明</span></h3><p><span lang="en" class="en">Original illustration by</span><span lang="zh-Hant" class="zh">原始手繪圖由</span> <span class="hub-person"><span class="hub-id" data-owner="3">1133712</span> <span lang="zh-Hant">曾明威</span></span><span lang="en" class="en">. OpenAI Codex assisted with research, explanations, translation, source checks and the interactive demonstrations. The motion and quantization controls are teaching models.</span><span lang="zh-Hant" class="zh">繪製。OpenAI Codex 協助資料查找、原理說明、翻譯、來源核對與互動示範。移動和量化操作採用簡化的教學模型。</span></p>
+ <h3 id="ai-use" class="work-main-title"><span lang="en" class="en">AI and source use</span><span lang="zh-Hant" class="zh">AI 與資料使用說明</span></h3><div class="work-notes">
+<div class="work-panel work-student">
+<h4 class="work-label"><span class="work-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 5 5M4 20l4.6-1L20 7.6A2.9 2.9 0 0 0 16 3.5L4.9 14.8 4 20ZM8.6 19 5 15.4M13 20h7"/></svg></span><span lang="en" class="en">Student Contributions</span><span lang="zh-Hant" class="zh">學生貢獻</span></h4>
+<div class="work-by"><span class="hub-person"><span class="hub-id" data-owner="3">1133712</span> <span lang="zh-Hant">曾明威</span></span></div>
+<p class="work-copy"><span lang="en" class="en">The <a href="#prediction-demo">hand-drawn illustration</a> shows both balls in cell 4. The actual pixel is brighter than predicted, so the residual is 106 − 100 = +6 even when the positions match.</span><span lang="zh-Hant" class="zh">我用<a href="#prediction-demo">手繪圖</a>說明移動預測。兩顆球都在第 4 格，但實際亮度是 106，預測亮度是 100。位置對了，這個像素的殘差仍是 +6。</span></p>
+</div>
+<div class="work-panel work-aid">
+<h4 class="work-label"><span class="work-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4c-.5 5.3-2.7 7.5-8 8 5.3.5 7.5 2.7 8 8 .5-5.3 2.7-7.5 8-8-5.3-.5-7.5-2.7-8-8ZM19 2v6m-3-3h6m-2 11v4m-2-2h4"/></svg></span><span lang="en" class="en">AI Assistance</span><span lang="zh-Hant" class="zh">AI 協助</span></h4>
+<div class="work-by"><span lang="en">OpenAI Codex</span></div>
+<p class="work-copy"><span lang="en" class="en">Codex helped find and check <a href="#references">sources</a>, explain concepts, translate the chapter and build the interactive examples. The motion and quantization controls use simplified teaching models.</span><span lang="zh-Hant" class="zh">Codex 協助查找及核對<a href="#references">資料來源</a>、解說原理、翻譯章節和製作互動示範。移動預測與量化的操作採用簡化的教學模型。</span></p>
+</div>
+</div>
 </section>
 <section class="read notes" id="references"><h2><span lang="en" class="en">Annotated resources</span><span lang="zh-Hant" class="zh">延伸閱讀與來源</span></h2><ol><li id="ref-1"><a href="https://www.itu.int/rec/T-REC-H.264-202606-I/en" lang="en">Advanced video coding for generic audiovisual services</a><small lang="en">ITU-T · 2026 · H.264 video coding standard</small><span lang="en" class="en">Use §3 to distinguish I, P and B slices. Section 8.2.4 shows how a decoder builds reference picture lists for prediction.</span><span lang="zh-Hant" class="zh">先讀第 3 節，分辨 I、P、B 三種切片。再看第 8.2.4 節，了解解碼器如何建立預測用的參考畫面清單。</span></li>
 <li id="ref-2"><a href="https://www.itu.int/rec/T-REC-H.265-202601-I/en" lang="en">High efficiency video coding</a><small lang="en">ITU-T · 2026 · H.265 video coding standard</small><span lang="en" class="en">Read §§7.4.9.2 and 7.4.9.4 together to see how HEVC can divide a coding tree unit into smaller regions.</span><span lang="zh-Hant" class="zh">對照第 7.4.9.2 和 7.4.9.4 節，了解 HEVC 如何將編碼樹單元分割成較小的區域。</span></li>

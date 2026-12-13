@@ -127,7 +127,114 @@
 @media (max-width:465px){.s6-chart{--s6-label:59px;--s6-value:45px;padding:13px}.s6-row b,.s6-row span{display:block;line-height:1.2}.s6-row strong{font-size:.88rem}.s6-row,.s6-row i:after{min-height:50px}.s6-axis span:nth-child(2){font-size:0}.s6-axis span:nth-child(2):after{content:'4 s';font-size:.85rem}}
 @media print{.s6-chart{print-color-adjust:exact}.s6-lab,.s6-closing{break-inside:avoid}}
 </style>
-<link rel="stylesheet" href="edition.css?view=original"/><script defer src="edition.js?view=original"></script></head>
+<link rel="stylesheet" href="edition.css?view=original"/><script defer src="edition.js?view=original"></script><style id="work-notes-style">
+/* Chapter attribution. Styles apply only to the two columns. */
+#main .work-notes {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin:18px 0 4px;
+  padding:0;
+  text-align:left;
+  container-type:inline-size;
+  break-inside:avoid;
+}
+#main .work-notes .work-panel {
+  --accent:#155747;
+  --soft:#d6eadd;
+  --edge:#cce2d5;
+  --body:#213f34;
+  box-sizing:border-box;
+  min-width:0;
+  margin:0;
+  padding:clamp(17px,2.45cqi,26px);
+  border:1px solid var(--edge);
+  background:#eaf5ec;
+  border-radius:15px;
+  color:var(--body);
+  box-shadow:none;
+}
+#main .work-notes .work-aid {
+  --accent:#3e5262;
+  --soft:#e0e6ec;
+  --edge:#dce3e8;
+  --body:#303f4c;
+  background:#f2f5f7;
+}
+#main .work-notes .work-panel .work-label {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0;
+  padding:0;
+  border:0;
+  color:var(--accent);
+  font:700 clamp(17px,2.22cqi,21px)/1.25 var(--hub-font);
+  letter-spacing:-.022em;
+  text-transform:none;
+  text-wrap:balance;
+}
+#main .work-notes .work-label .work-icon {
+  flex:0 0 34px;
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  background:var(--soft);
+}
+#main .work-notes .work-icon svg{
+  box-sizing:content-box;
+  display:block;
+  width:20px;
+  min-width:0;
+  height:20px;
+  color:inherit;
+  margin:0;
+  padding:0;
+  background:transparent;
+  border:0;
+}
+#main .work-notes .work-panel .work-by {
+  display:block;
+  padding:0;
+  margin:15px 0 7px;
+  color:var(--accent);
+  font:650 clamp(14px,1.65cqi,16px)/1.5 var(--hub-font);
+  letter-spacing:.005em;
+}
+#main .work-notes .work-by .hub-person{color:inherit;font:inherit;gap:.5em}
+#main .work-notes .work-panel .work-copy {
+  font:400 clamp(16px,1.85cqi,18px)/1.58 var(--hub-font);
+  color:var(--body);
+  padding:0;
+  margin:0;
+  letter-spacing:0;
+  max-width:none;
+  text-wrap:pretty;
+  overflow-wrap:break-word;
+}
+#main .work-notes .work-panel .work-copy a {
+  font:inherit;
+  color:var(--accent);
+  font-weight:600;
+  text-decoration:underline;
+  text-decoration-color:currentColor;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+#main .work-notes .work-panel .work-copy a:hover {text-decoration-thickness:2px}
+#main .work-notes .work-panel .work-copy [lang=zh-Hant] {line-height:1.75}
+#main #ai-use.work-main-title{scroll-margin-top:22px;margin:28px 0 0}
+@media(max-width:740px){
+  #main .work-notes {grid-template-columns:minmax(0,1fr);gap:12px}
+  #main .work-notes .work-panel .work-by{margin:12px 0 5px}
+}
+@media print{
+  #main .work-notes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #main .work-notes .work-panel{padding:12px}
+}
+</style></head>
 <body class="hub-site hub-section-6" id="top"><a class="hub-skip" href="#main">Skip to content</a><div aria-label="Site and chapters" class="hub-bar" role="navigation">
 <div class="hub-inner"><a aria-label="Team 13 home" class="hub-home" href="index.html">
 <svg aria-hidden="true" fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" viewbox="0 0 30 30" width="30"><path d="M3 13v4M9 7v16M15 3v24M21 10v10M27 13v4"></path></svg><span>Team 13</span></a>
@@ -338,7 +445,18 @@
 </section>
 <section aria-labelledby="ai-title" id="ai-use">
 <h2 id="ai-title">AI and Source Use</h2>
-<p>ChatGPT helped organize the material and improve the English. OpenAI Codex helped build the interactive streaming example and revise the explanations. The demonstration uses illustrative values. The linked sources describe the underlying technologies.</p>
+<div class="work-notes">
+<div class="work-panel work-student">
+<h3 class="work-label"><span class="work-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 5 5M4 20l4.6-1L20 7.6A2.9 2.9 0 0 0 16 3.5L4.9 14.8 4 20ZM8.6 19 5 15.4M13 20h7"/></svg></span>Student Contributions</h3>
+<div class="work-by"><span class="hub-person"><span class="hub-id" data-owner="6">1133729</span> <span lang="zh-Hant">董庭妃</span></span></div>
+<p class="work-copy">The <a href="#illustration">hand-drawn workflow</a> traces video segments from the server to the viewer. The chapter explains how switching to a lower bitrate can keep a video playing when a connection slows.</p>
+</div>
+<div class="work-panel work-aid">
+<h3 class="work-label"><span class="work-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4c-.5 5.3-2.7 7.5-8 8 5.3.5 7.5 2.7 8 8 .5-5.3 2.7-7.5 8-8-5.3-.5-7.5-2.7-8-8ZM19 2v6m-3-3h6m-2 11v4m-2-2h4"/></svg></span>AI Assistance</h3>
+<div class="work-by"><span lang="en">ChatGPT · OpenAI Codex</span></div>
+<p class="work-copy">ChatGPT helped organize the material and edit the English. Codex helped build the streaming demo and revise the explanations. Network speeds are simulated. The <a href="#resources">linked sources</a> describe the technologies.</p>
+</div>
+</div>
 </section>
 </div>
 </div>

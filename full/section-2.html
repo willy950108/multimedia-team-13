@@ -109,7 +109,114 @@
 #live-demo .jpg-detail{margin:10px 0 0;color:#3e5f55;font:500 16px/1.4 system-ui}
 @media(max-width:590px){#live-demo .jpg-picks{gap:5px}#live-demo .jpg-picks button{padding:6px 9px;font-size:14px}#live-demo .jpg-set{gap:8px}#live-demo .jpg-set figcaption{font-size:14px;display:block}#live-demo .jpg-take{font-size:16px}}
 </style>
-<link rel="stylesheet" href="edition.css?view=original"/><script defer src="edition.js?view=original"></script></head>
+<link rel="stylesheet" href="edition.css?view=original"/><script defer src="edition.js?view=original"></script><style id="work-notes-style">
+/* Chapter attribution. Styles apply only to the two columns. */
+#main .work-notes {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:16px;
+  margin:18px 0 4px;
+  padding:0;
+  text-align:left;
+  container-type:inline-size;
+  break-inside:avoid;
+}
+#main .work-notes .work-panel {
+  --accent:#155747;
+  --soft:#d6eadd;
+  --edge:#cce2d5;
+  --body:#213f34;
+  box-sizing:border-box;
+  min-width:0;
+  margin:0;
+  padding:clamp(17px,2.45cqi,26px);
+  border:1px solid var(--edge);
+  background:#eaf5ec;
+  border-radius:15px;
+  color:var(--body);
+  box-shadow:none;
+}
+#main .work-notes .work-aid {
+  --accent:#3e5262;
+  --soft:#e0e6ec;
+  --edge:#dce3e8;
+  --body:#303f4c;
+  background:#f2f5f7;
+}
+#main .work-notes .work-panel .work-label {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0;
+  padding:0;
+  border:0;
+  color:var(--accent);
+  font:700 clamp(17px,2.22cqi,21px)/1.25 var(--hub-font);
+  letter-spacing:-.022em;
+  text-transform:none;
+  text-wrap:balance;
+}
+#main .work-notes .work-label .work-icon {
+  flex:0 0 34px;
+  width:34px;
+  height:34px;
+  border-radius:10px;
+  display:grid;
+  place-items:center;
+  background:var(--soft);
+}
+#main .work-notes .work-icon svg{
+  box-sizing:content-box;
+  display:block;
+  width:20px;
+  min-width:0;
+  height:20px;
+  color:inherit;
+  margin:0;
+  padding:0;
+  background:transparent;
+  border:0;
+}
+#main .work-notes .work-panel .work-by {
+  display:block;
+  padding:0;
+  margin:15px 0 7px;
+  color:var(--accent);
+  font:650 clamp(14px,1.65cqi,16px)/1.5 var(--hub-font);
+  letter-spacing:.005em;
+}
+#main .work-notes .work-by .hub-person{color:inherit;font:inherit;gap:.5em}
+#main .work-notes .work-panel .work-copy {
+  font:400 clamp(16px,1.85cqi,18px)/1.58 var(--hub-font);
+  color:var(--body);
+  padding:0;
+  margin:0;
+  letter-spacing:0;
+  max-width:none;
+  text-wrap:pretty;
+  overflow-wrap:break-word;
+}
+#main .work-notes .work-panel .work-copy a {
+  font:inherit;
+  color:var(--accent);
+  font-weight:600;
+  text-decoration:underline;
+  text-decoration-color:currentColor;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+#main .work-notes .work-panel .work-copy a:hover {text-decoration-thickness:2px}
+#main .work-notes .work-panel .work-copy [lang=zh-Hant] {line-height:1.75}
+#main #ai-use.work-main-title{scroll-margin-top:22px;margin:28px 0 0}
+@media(max-width:740px){
+  #main .work-notes {grid-template-columns:minmax(0,1fr);gap:12px}
+  #main .work-notes .work-panel .work-by{margin:12px 0 5px}
+}
+@media print{
+  #main .work-notes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  #main .work-notes .work-panel{padding:12px}
+}
+</style></head>
 <body class="hub-site hub-section-2" id="top"><a class="hub-skip" href="#main">Skip to content</a><div aria-label="Site and chapters" class="hub-bar" role="navigation">
 <div class="hub-inner"><a aria-label="Team 13 home" class="hub-home" href="index.html">
 <svg aria-hidden="true" fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" viewbox="0 0 30 30" width="30"><path d="M3 13v4M9 7v16M15 3v24M21 10v10M27 13v4"></path></svg><span>Team 13</span></a>
@@ -159,7 +266,18 @@
 <section id="reflection"><h2>Learning Reflection</h2><p>Studying these formats shows that image compression is not simply about making a file smaller. The type of image and the need to preserve details affect the choice of format. Transform coding and predictive coding offer different ways to reduce redundancy. A useful comparison should consider both file size and reconstructed image quality.</p><p class="note">A detail to check in the example above — the JPEG keeps all 320 × 200 pixel positions, but quantization has changed the reconstructed values. <a class="cite" href="#ref-1">[1]</a></p></section>
 <section id="resources"><h2>Curated External Resources</h2><p class="metadata">Two journal articles, three format specifications and one practical guide.</p><ol class="resources"><li id="ref-1"><h3><a href="https://doi.org/10.1109/30.125072">The JPEG Still Picture Compression Standard</a></h3><p class="metadata">G. K. Wallace · IEEE · 1992</p><p><strong>Supported concept:</strong> JPEG workflow, DCT, quantization and entropy coding.</p><p><strong>Why read it:</strong> Understand how JPEG reduces image data and why quantization causes loss.</p></li><li id="ref-2"><h3><a href="https://doi.org/10.1109/T-C.1974.223784">Discrete Cosine Transform</a></h3><p class="metadata">N. Ahmed, T. Natarajan and K. R. Rao · IEEE · 1974</p><p><strong>Supported concept:</strong> Transform coding and energy compaction.</p><p><strong>Why read it:</strong> Learn the mathematical foundation of JPEG transform coding.</p></li><li id="ref-3"><h3><a href="https://www.rfc-editor.org/rfc/rfc2083">PNG (Portable Network Graphics) Specification Version 1.0</a></h3><p class="metadata">T. Boutell et al. · RFC 2083 · 1997 · DOI 10.17487/RFC2083</p><p><strong>Supported concept:</strong> Lossless filtering, DEFLATE and transparency.</p><p><strong>Why read it:</strong> Understand how PNG predicts pixel values and preserves the original image.</p></li><li id="ref-4"><h3><a href="https://www.rfc-editor.org/rfc/rfc9649">WebP Image Format</a></h3><p class="metadata">J. Zern, P. Massimino and J. Alakuijala · RFC 9649 · 2024 · DOI 10.17487/RFC9649</p><p><strong>Supported concept:</strong> WebP container, lossy and lossless coding, alpha and animation.</p><p><strong>Why read it:</strong> Learn the format structure and supported features.</p></li><li id="ref-5"><h3><a href="https://aomediacodec.github.io/av1-avif/">AV1 Image File Format (AVIF)</a></h3><p class="metadata">Alliance for Open Media · 2025 · Official specification</p><p><strong>Supported concept:</strong> AV1-coded still images and image format features.</p><p><strong>Why read it:</strong> Understand the relationship between AV1 coding and AVIF image storage.</p></li><li id="ref-6"><h3><a href="https://developer.mozilla.org/en-US/docs/Web/Media/Guides/Formats/Image_types">Image file type and format guide</a></h3><p class="metadata">MDN contributors · Updated 2026 · Technical guide</p><p>Compare the guidance for photos and screenshots to see when to prioritize small files, exact edges or broad browser support.</p></li></ol></section>
 <section id="connections"><h2>Connections to Other Sections</h2><h3><a href="section-1.html#methods">Section 1 — Compression Fundamentals</a></h3><p>The Huffman example shows how shorter codes for common symbols save bits. JPEG can apply this idea after quantization.</p><h3><a href="section-5.html#image-demo">Section 5 — Comparison of Compression Technologies</a></h3><p>In the waveform example, JPEG takes 21,720 bytes and PNG takes 19,306 bytes. The JPEG is 12.5% larger there. Both the content and encoder settings differ from the mountain scene here.</p></section>
-<section id="ai-use"><h2>AI and Source Use</h2><p>ChatGPT was used to organize the report, draft English text, create the workflow diagram and generate the synthetic JPEG example. Technical references are linked above. The example illustrates a single encoding. OpenAI Codex assisted with the close-up controls and the explanations of filtering and quantization.</p></section>
+<section id="ai-use"><h2>AI and Source Use</h2><div class="work-notes">
+<div class="work-panel work-student">
+<h3 class="work-label"><span class="work-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 5 5M4 20l4.6-1L20 7.6A2.9 2.9 0 0 0 16 3.5L4.9 14.8 4 20ZM8.6 19 5 15.4M13 20h7"/></svg></span>Student Contributions</h3>
+<div class="work-by"><span class="hub-person"><span class="hub-id" data-owner="2">1133707</span> <span lang="zh-Hant">王文軒</span></span></div>
+<p class="work-copy">The <a href="#comparison">format comparison</a> covers JPEG, PNG, WebP and AVIF. A close look at the small text and fine lines in one JPEG example shows how quantization affects detail.</p>
+</div>
+<div class="work-panel work-aid">
+<h3 class="work-label"><span class="work-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4c-.5 5.3-2.7 7.5-8 8 5.3.5 7.5 2.7 8 8 .5-5.3 2.7-7.5 8-8-5.3-.5-7.5-2.7-8-8ZM19 2v6m-3-3h6m-2 11v4m-2-2h4"/></svg></span>AI Assistance</h3>
+<div class="work-by"><span lang="en">ChatGPT · OpenAI Codex</span></div>
+<p class="work-copy">ChatGPT helped organize the report, draft the English text and create the workflow diagram and synthetic image. Codex helped build the zoom controls and explain filtering and quantization. See the <a href="#resources">technical sources</a>.</p>
+</div>
+</div></section>
 </div>
 </div>
 </main>
