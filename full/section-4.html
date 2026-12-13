@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="蘇柏睿" name="author"/>
+<title>04 · Audio Compression Technologies | Multimedia Compression</title>
+<style>
+  :root { color-scheme: light; font-family: system-ui, sans-serif; background: #f4f6f2; color: #192d29; }
+  * { box-sizing: border-box; }
+  body { margin: 0; line-height: 1.6; }
+  a { color: #075d50; text-underline-offset: .2em; }
+  a:hover { text-decoration-thickness: .15em; }
+  :focus-visible { outline: 3px solid #c1621e; outline-offset: 4px; }
+  .wrap { width: min(100% - 2rem, 66rem); margin-inline: auto; }
+  .hero { color: #f5faf7; background: #12332d; padding: clamp(2.4rem, 7vw, 5rem) 0 2.3rem; }
+  .hero-grid { display: grid; gap: 2rem; align-items: end; grid-template-columns: 1fr minmax(13rem, .34fr); }
+  .course { margin: 0 0 .8rem; color: #bbebcb; letter-spacing: .11em; font-size: .78rem; font-weight: 750; }
+  h1, h2 { font-family: Georgia, serif; line-height: 1.07; letter-spacing: -.035em; }
+  h1 { font-size: clamp(2.5rem, 6.5vw, 5.2rem); margin: 0; }
+  .intro { font-size: 1.08rem; color: #dcece3; margin-bottom: 0; }
+  .owner { border-left: 2px solid #93d7ad; padding-left: 1.1rem; margin: 0; }
+  .owner dt { color: #bce5cb; font-size: .82rem; }
+  .owner dd { margin: 0 0 .5rem; font-weight: 650; }
+  .navigation { background: #e2eee4; border-bottom: 1px solid #cbdacf; }
+  nav .wrap { display: flex; flex-wrap: wrap; column-gap: 1.3rem; row-gap: .3rem; padding-block: .8rem; font-size: .91rem; font-weight: 650; }
+  main { padding: 2rem 0 3rem; }
+  section { background: #fff; padding: clamp(1.1rem, 4vw, 2.3rem); border: 1px solid #d8e2d9; border-radius: 1rem; margin-bottom: 1.25rem; }
+  section:target { border-color: #20866e; }
+  h2 { margin: 0 0 1rem; font-size: clamp(1.8rem, 4vw, 2.75rem); }
+  h3 { font-size: 1.12rem; line-height: 1.3; margin: 0 0 .35rem; }
+  p { margin: .7rem 0; }
+  section > :last-child { margin-bottom: 0; }
+  .formula, .calculation { background: #edf5ec; border-radius: .75rem; padding: 1rem; }
+  .formula { font-variant-numeric: tabular-nums; }
+  figure { margin: 0; }
+  figure img { display: block; width: 100%; min-width: 35rem; max-width: 46rem; margin: 0 auto; }
+  figcaption, .note { color: #40584f; font-size: .91rem; margin-top: .7rem; }
+  .scroll-hint { display: none; }
+  .scroll { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: .95rem; }
+  th, td { padding: .7rem; text-align: left; vertical-align: top; border-bottom: 1px solid #d8e2d9; }
+  thead { background: #edf5ec; }
+  .slider { display: grid; grid-template-columns: 1fr auto; gap: .5rem 1rem; align-items: center; }
+  .slider input { grid-column: 1 / -1; accent-color: #13765f; width: 100%; margin: 0; }
+  .limits { display: flex; justify-content: space-between; font-size: .86rem; color: #40584f; }
+  .results, .samples, .cases { display: grid; gap: .75rem; }
+  .results { grid-template-columns: repeat(auto-fit, minmax(8rem, 1fr)); margin-bottom: 0; }
+  .results div { border-top: 1px solid #c3d8ca; padding-top: .55rem; }
+  .results dt { font-size: .87rem; }
+  .results dd { margin: 0; font-weight: 750; font-size: 1.38rem; font-variant-numeric: tabular-nums; }
+  .samples, .cases { grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); }
+  .sample, .case { border: 1px solid #d8e2d9; border-radius: .75rem; padding: .9rem; }
+  .sample p { margin: .2rem 0 .65rem; }
+  audio { display: block; width: 100%; }
+  .references { padding-left: 1.5rem; margin-bottom: 0; }
+  .references li { padding: .2rem 0 .65rem .2rem; }
+  .references p { margin: .2rem 0; }
+  .connection-title { font-weight: 700; }
+  footer { padding: 1rem 0 2rem; color: #40584f; font-size: .9rem; }
+  @media (max-width: 40rem) {
+    .hero-grid { grid-template-columns: 1fr; }
+    th, td { padding: .5rem; }
+    .scroll-hint { display: block; }
+  }
+</style>
+<link href="hub.css" rel="stylesheet"/><script defer="" src="hub.js"></script>
+<style>
+  #live-demo {padding:clamp(16px,2.2vw,28px)}
+  #live-demo h2 {font-size:clamp(1.65rem,3vw,2.35rem);margin:0 0 .4rem;line-height:1.14}
+  #live-demo p {margin:.45rem 0;line-height:1.45}
+  .listen-choices {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 12px}
+  .listen-choices button,.listen-controls button {font:inherit;color:#12372f;cursor:pointer;border-radius:10px;background:white;border:1px solid #9ab8aa}
+  .listen-choices button {display:grid;text-align:left;gap:3px;padding:11px 14px;min-width:0}
+  .listen-choices button:hover,.listen-controls button:hover {background:#edf6ef}
+  .listen-choices button[aria-pressed=true] {background:#e2f4e7;box-shadow:inset 0 0 0 1px #075d50;border-color:#075d50}
+  .listen-choices b {display:flex;align-items:center;justify-content:space-between;font-size:1.1rem;line-height:1.4}
+  .listen-choices b::after {content:'▶';font-size:.85rem;color:#075d50;margin-left:.4em}
+  .listen-choices small {font-size:.9rem;line-height:1.4}
+  .listen-choices em {font-weight:700;font-style:normal;font-size:1.14rem;font-variant-numeric:tabular-nums}
+  .listen-choices i {height:9px;background:#cddfd6;display:block;margin:3px 0;border-radius:3px;overflow:hidden}
+  .listen-choices i::before {content:'';display:block;width:var(--bytes);height:100%;background:#14755e}
+  .listen-controls {display:flex;gap:12px;align-items:center;font-variant-numeric:tabular-nums}
+  .listen-controls button {padding:6px 14px;min-height:42px;min-width:90px;font-weight:650}
+  .listen-controls progress {flex:1;min-width:28px;width:40px;accent-color:#12715b}
+  #listen-status {font-weight:600;color:#135749;min-height:1.5em}
+  #live-demo .listen-key {border-top:1px solid #c5d9ce;margin:12px 0 0;padding-top:10px}
+  @media (max-width:680px){
+    .listen-choices {grid-template-columns:1fr;gap:8px}
+    .listen-choices button {grid-template-columns:1fr auto;align-items:center;padding:9px 12px}
+    .listen-choices b {justify-content:flex-start;font-size:1rem}
+    .listen-choices em {grid-column:2;grid-row:1;font-size:1rem}
+    .listen-choices i,.listen-choices small {grid-column:1/-1}
+    .listen-controls {gap:9px;font-size:.92rem}
+    .listen-controls button {min-width:76px;padding:6px 9px}
+  }
+</style>
+<link rel="stylesheet" href="edition.css"/><script defer src="edition.js"></script></head>
+<body class="hub-site hub-section-4" id="top"><a class="hub-skip" href="#main">Skip to content</a><div aria-label="Site and chapters" class="hub-bar" role="navigation">
+<div class="hub-inner"><a aria-label="Team 13 home" class="hub-home" href="index.html">
+<svg aria-hidden="true" fill="none" height="30" stroke="currentColor" stroke-linecap="round" stroke-width="3.4" viewbox="0 0 30 30" width="30"><path d="M3 13v4M9 7v16M15 3v24M21 10v10M27 13v4"></path></svg><span>Team 13</span></a>
+<details class="hub-menu"><summary>Chapters</summary><div class="hub-list"><a href="section-1.html"><b>01</b> <span>Compression Fundamentals</span></a><a href="section-2.html"><b>02</b> <span>Image Compression Technologies</span></a><a href="section-3.html"><b>03</b> <span>Video Compression Technologies</span></a><a aria-current="page" href="section-4.html"><b>04</b> <span>Audio Compression Technologies</span></a><a href="section-5.html"><b>05</b> <span>Comparison of Compression Technologies</span></a><a href="section-6.html"><b>06</b> <span>Applications and Emerging Developments</span></a><div><a href="resources.html">Resources</a><a href="contributions.html">Team contributions</a></div></div></details>
+<div class="hub-links"><a href="resources.html">Resources</a><a href="contributions.html">Team contributions</a></div>
+<div class="hub-end"><span class="hub-position">04 <span>/ 06</span></span><a aria-label="Next chapter 5, Comparison of Compression Technologies" class="hub-next" href="section-5.html" rel="next">Next <span class="hub-wide">chapter</span> 05 <svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 20 20" width="20"><path d="M3 10h14m-6-6 6 6-6 6"></path></svg></a></div>
+</div><div aria-hidden="true" class="hub-progress"></div></div>
+<header class="hero">
+<div class="wrap hero-grid">
+<div>
+<p class="course">INTRODUCTION TO MULTIMEDIA COMMUNICATIONS</p>
+<h1>Audio Compression Technologies</h1>
+<p class="intro">How digital audio is compressed, stored, and transmitted.</p>
+</div>
+<dl class="owner">
+<dt>Section 04 author</dt><dd lang="zh-Hant"><span class="hub-person"><span class="hub-id" data-owner="4">1133726</span> <span lang="zh-Hant">蘇柏睿</span></span></dd>
+</dl>
+</div>
+</header>
+<nav aria-label="On this page" class="navigation">
+<div class="wrap">
+<a href="#live-demo">Try the clips</a><a href="#concepts">Core concepts</a><a href="#workflow">Workflow</a><a href="#codecs">Codecs</a>
+<a href="#calculator">Calculator</a><a href="#listening">Listening</a>
+<a href="#applications">Applications</a><a href="#references">References</a><a href="#reflection">Reflection</a>
+</div>
+</nav>
+<main class="wrap" id="main">
+<div class="ed-tools"><span><b>04</b>　Audio</span><div class="ed-owner"><span class="hub-person"><span class="hub-id" data-owner="4">1133726</span> <span lang="zh-Hant">蘇柏睿</span></span></div><span class="ed-time">5:05 – 6:50</span><button type="button" id="ed-start">Present</button></div><section class="live-demo" id="live-demo">
+<h2>Can a smaller file keep every sound sample?</h2>
+<p>Play the same eight seconds in three formats. Listen for the tail of each note and the crisp taps.</p>
+<div class="listen-choices" role="group" aria-label="Play each clip from the beginning. Bars show file size relative to WAV.">
+  <button type="button" data-file="reference.wav" aria-pressed="true">
+    <b>WAV · PCM</b><small>Uncompressed original</small>
+    <i aria-hidden="true" style="--bytes:100%"></i><em>1,411.2 kB</em>
+  </button>
+  <button type="button" data-file="lossless.flac" aria-pressed="false">
+    <b>FLAC</b><small>Lossless · 44% smaller</small>
+    <i aria-hidden="true" style="--bytes:55.97%"></i><em>789.9 kB</em>
+  </button>
+  <button type="button" data-file="mp3-64.mp3" aria-pressed="false">
+    <b>MP3 · 64 kbps</b><small>Lossy · 95% smaller</small>
+    <i aria-hidden="true" style="--bytes:4.57%"></i><em>64.5 kB</em>
+  </button>
+</div>
+<div class="listen-controls">
+  <button type="button" id="listen-toggle">Play</button>
+  <progress id="listen-progress" aria-label="Clip progress" value="0" max="8"></progress>
+  <span id="listen-time">0.0 / 8.0 s</span>
+</div>
+<p id="listen-status" role="status">Select a format to play it from the start. Bars show file size relative to WAV.</p>
+<p class="listen-key"><strong>What changed?</strong> FLAC saved 44% and recovered all 705,600 sample values exactly. MP3 saved more space by discarding detail. Listening alone cannot prove an exact match.</p>
+<noscript><p>Use the six native players in <a href="#listening">Audio listening examples</a>.</p></noscript>
+</section>
+<section id="concepts">
+<h2>Core concepts</h2>
+<p>A microphone produces a changing signal. Sampling measures it at regular intervals. Quantization rounds each measurement to an available level. Pulse-code modulation (PCM) stores those values as numbers. Our recording has 44,100 values per second in each of two channels, with 16 bits per value.</p><p class="formula"><strong>Uncompressed PCM bitrate</strong> = sample rate × bit depth × channels<br/>44,100 × 16 × 2 = 1,411,200 bits per second.</p>
+<p>Auditory masking occurs when a stronger sound makes a nearby weaker sound harder to hear. A perceptual encoder can use that effect to decide where quantization noise is less likely to be noticed. MP3 and AAC use perceptual coding, while Opus can use prediction, a transform, or both, depending on its mode. <a href="#ref-1">[1]</a> <a href="#ref-2">[2]</a> <a href="#ref-3">[3]</a></p>
+<p>When FLAC uses prediction, it stores the difference between the prediction and each actual sample. The decoder adds this residual back to reconstruct the input samples exactly. <a href="#ref-4">[4]</a></p>
+</section>
+<section id="workflow">
+<h2>Compression workflow</h2>
+<figure>
+<p class="note scroll-hint">Scroll the diagram sideways to see both paths.</p>
+<div aria-label="Compression workflow diagram" class="scroll" role="region" tabindex="0">
+<img alt="Starting from PCM, lossy codecs process, quantize, and encode audio before reconstructing an approximation. FLAC can predict samples, encode the residual, and reconstruct the exact input PCM." src="audio-workflow.svg"/>
+</div>
+<figcaption>Figure 1. Simplified encoding and decoding paths. The lossless path shows FLAC when prediction is used. AI-assisted illustration based on <a href="#ref-1">[1]</a>–<a href="#ref-4">[4]</a>.</figcaption>
+</figure>
+</section>
+<section id="codecs">
+<h2>Codec comparison</h2>
+<div aria-label="Audio codec comparison" class="scroll" role="region" tabindex="0"><table aria-label="Audio codec comparison"><thead><tr><th scope="col">Codec</th><th scope="col">Type</th><th scope="col">Strength</th><th scope="col">Use</th></tr></thead><tbody><tr><td>MP3 <a href="#ref-1">[1]</a></td><td>Lossy</td><td>Perceptual coding for music delivery</td><td>Music files</td></tr><tr><td>AAC <a href="#ref-2">[2]</a></td><td>Lossy</td><td>Music coding for mobile and broadcast</td><td>Streaming and broadcasting</td></tr><tr><td>Opus <a href="#ref-3">[3]</a></td><td>Lossy</td><td>Low delay; flexible bitrate</td><td>Interactive calls</td></tr><tr><td>FLAC <a href="#ref-4">[4]</a></td><td>Lossless</td><td>Exact PCM recovery</td><td>Audio archiving</td></tr></tbody></table>
+</div>
+<p class="note">Choose a codec based on the job. Compare encodes of the same source at a similar bitrate when evaluating a lossy codec. For archiving, check whether the decoded PCM matches the input.</p>
+</section>
+<section id="calculator">
+<h2>Bitrate calculator</h2>
+<p>Estimate the size of three minutes of audio relative to 44.1 kHz, 16-bit stereo PCM (31.75 MB).</p>
+<div class="calculation">
+<div class="slider">
+<label for="bitrate"><strong>Average bitrate (kbps)</strong></label>
+<output for="bitrate" id="rate-value">128</output>
+<input id="bitrate" max="320" min="32" step="16" type="range" value="128"/>
+</div>
+<div aria-hidden="true" class="limits"><span>32 kbps</span><span>320 kbps</span></div>
+<dl aria-live="polite" class="results">
+<div><dt>Estimated size</dt><dd id="size">2.88 MB</dd></div>
+<div><dt>PCM-to-compressed ratio</dt><dd id="ratio">11.03:1</dd></div>
+<div><dt>Space saved</dt><dd id="saved">90.9%</dd></div>
+</dl>
+</div>
+<noscript><p>Enable JavaScript to change the bitrate. The example above uses 128 kbps.</p></noscript>
+<p class="note">Size in decimal MB = bitrate in kbps × seconds ÷ 8,000. The estimate excludes headers, tags, and other overhead. For variable-bitrate audio, use its average bitrate.</p>
+</section>
+<section id="listening">
+<h2>Audio listening examples</h2>
+<p>Listen to the same original eight-second synthesized clip. Start with PCM, then switch between the MP3 rates and the 64 kbps Opus example. Listen to the decay after each note and the short, bright percussion. These examples illustrate a single clip and encoder settings. They cannot establish a general quality ranking.</p>
+<div class="samples"><div class="sample"><h3>PCM reference</h3><p>44.1 kHz · 16-bit stereo · 1,411.2 kB</p><audio aria-label="PCM reference, 44.1 kHz · 16-bit stereo" controls="" preload="none"><source src="reference.wav" type="audio/wav"/>This browser does not provide an audio player.</audio></div>
+<div class="sample"><h3>MP3</h3><p>320 kbps CBR · 321.8 kB</p><audio aria-label="MP3, 320 kbps CBR" controls="" preload="none"><source src="mp3-320.mp3" type="audio/mpeg"/>This browser does not provide an audio player.</audio></div>
+<div class="sample"><h3>MP3</h3><p>128 kbps CBR · 128.7 kB</p><audio aria-label="MP3, 128 kbps CBR" controls="" preload="none"><source src="mp3-128.mp3" type="audio/mpeg"/>This browser does not provide an audio player.</audio></div>
+<div class="sample"><h3>MP3</h3><p>64 kbps CBR · 64.5 kB</p><audio aria-label="MP3, 64 kbps CBR" controls="" preload="none"><source src="mp3-64.mp3" type="audio/mpeg"/>This browser does not provide an audio player.</audio></div>
+<div class="sample"><h3>Opus</h3><p>64 kbps CBR requested · 65.6 kB</p><audio aria-label="Opus, 64 kbps CBR requested" controls="" preload="none"><source src="opus-64.webm" type="audio/webm; codecs=opus"/>This browser does not provide an audio player.</audio></div>
+<div class="sample"><h3>FLAC</h3><p>44.1 kHz · 16-bit stereo · 789.9 kB</p><audio aria-label="FLAC, 44.1 kHz · 16-bit stereo" controls="" preload="none"><source src="lossless.flac" type="audio/flac"/>This browser does not provide an audio player.</audio></div></div>
+<p class="note">File sizes include headers and use decimal kB (1,000 bytes). The lossy bitrates are encoder settings. Players may show slightly different durations for the encoded files. The Opus file was resampled to 48 kHz and includes a short lead-in and tail. Decoding the original WAV and FLAC at 44.1 kHz and comparing both channels gave zero mismatches across 8 × 44,100 × 2 = 705,600 values. The percentage savings above apply to this clip only.</p>
+</section>
+<section id="applications">
+<h2>Real-world applications</h2>
+<div class="cases">
+<div class="case"><h3>Apple Music</h3><p>Apple Music offers lossless playback using Apple Lossless Audio Codec (ALAC). Apple notes that streaming lossless audio consumes more data. This illustrates the bandwidth cost of preserving the digital source. <a href="#ref-5">[5]</a></p></div>
+<div class="case"><h3>WebRTC browser calls</h3><p>RFC 7874 requires WebRTC endpoints to implement Opus alongside G.711 PCMA and PCMU. A shared codec gives browsers a baseline for interoperable calls. <a href="#ref-6">[6]</a></p></div>
+</div>
+</section>
+<section id="references">
+<h2>Annotated resources</h2>
+<ol class="references"><li id="ref-1"><a href="https://www.iis.fraunhofer.de/content/dam/iis/de/doc/ame/conference/AES-17-Conference_mp3-and-AAC-explained_AES17.pdf"><strong>MP3 and AAC Explained</strong></a><p>Karlheinz Brandenburg · AES conference paper, 1999. Start with the perceptual encoder discussion to see how masking and quantization fit together.</p></li>
+<li id="ref-2"><a href="https://www.iis.fraunhofer.de/en/ff/amm/broadcast-streaming/aaclc.html"><strong>AAC-LC</strong></a><p>Fraunhofer IIS · Technical overview. Use the specification table to see the channel configurations and sampling rates supported by AAC-LC.</p></li>
+<li id="ref-3"><a href="https://www.rfc-editor.org/rfc/rfc6716"><strong>Definition of the Opus Audio Codec</strong></a><p>Jean-Marc Valin, Koen Vos, and Timothy Terriberry · IETF RFC 6716, 2012 · DOI 10.17487/RFC6716. Read Section 2 to see how Opus uses linear prediction and transform coding for interactive speech and music.</p></li>
+<li id="ref-4"><a href="https://www.rfc-editor.org/rfc/rfc9639.html"><strong>Free Lossless Audio Codec (FLAC)</strong></a><p>M. Q. C. van Beurden and A. Weaver · IETF RFC 9639, 2024 · DOI 10.17487/RFC9639. Read Sections 4.3 and 4.4 to follow how a predictor and its residual let a decoder recover the input samples.</p></li>
+<li id="ref-5"><a href="https://support.apple.com/guide/iphone/play-lossless-audio-iph14e213417/ios"><strong>Play lossless audio in Music on iPhone</strong></a><p>Apple · Official user guide. See how Apple Music uses ALAC and why lossless streaming consumes more data.</p></li>
+<li id="ref-6"><a href="https://datatracker.ietf.org/doc/html/rfc7874#section-3"><strong>WebRTC Audio Codec and Processing Requirements</strong></a><p>Jean-Marc Valin and Cary Bran · IETF RFC 7874, 2016 · DOI 10.17487/RFC7874. Read Section 3 to check which codecs WebRTC endpoints are required to implement.</p></li></ol>
+</section>
+<section id="connections">
+<h2>Connections</h2>
+<p><a href="section-1.html#metrics">Section 1 measures storage savings</a>. Use the WAV and FLAC sizes above to check the 44% result.</p>
+<p><a href="section-3.html#prediction-demo">Section 3 predicts a pixel value</a>. FLAC can also encode a prediction error, but it preserves that error exactly to recover the original sample.</p>
+<p><a href="section-5.html#audio">Section 5 compares codecs by task</a>. A live call needs low delay, while a recording archive needs exact recovery.</p>
+</section>
+<section id="reflection">
+<h2>Learning reflection</h2>
+<p>Before studying this topic, I mainly thought about audio quality in terms of file size. This topic helped me understand that sampling rate, bit depth and compressed bitrate describe different things. I also learned that different codecs are designed for different purposes. A codec suitable for music storage may not be the best choice for a live call. One common misconception is that converting an MP3 file to FLAC restores the original recording. FLAC can preserve the decoded samples, but it cannot recover information previously discarded by lossy encoding. Section 4.4 of RFC 9639 explains how the residual corrects a prediction to recover the exact input sample. <a href="#ref-4">[4]</a> This distinction helps explain why choosing the original source and the right codec matters more than simply changing a file extension.</p>
+</section>
+<section id="ai">
+<h2>AI and Source Use</h2>
+<p>ChatGPT was used to assist with technical explanations, English writing, content organization, and diagram design. The technical information is based on the references listed on this page.</p>
+</section>
+</main>
+<footer class="wrap">Multimedia Compression · Section 04</footer>
+<script>
+  const bitrate = document.querySelector('#bitrate');
+  const pcmBitrate = 44100 * 16 * 2 / 1000;
+  function updateEstimate() {
+    const selectedRate = bitrate.valueAsNumber;
+    document.querySelector('#rate-value').value = selectedRate;
+    document.querySelector('#size').textContent = (selectedRate * 180 / 8000).toFixed(2) + ' MB';
+    document.querySelector('#ratio').textContent = (pcmBitrate / selectedRate).toFixed(2) + ':1';
+    document.querySelector('#saved').textContent = ((1 - selectedRate / pcmBitrate) * 100).toFixed(1) + '%';
+  }
+  bitrate.addEventListener('input', updateEstimate);
+  updateEstimate();
+  const players = document.querySelectorAll('.samples audio');
+  players.forEach(player => player.addEventListener('play', () => {
+    players.forEach(other => { if (other !== player) other.pause(); });
+  }));
+</script>
+<script>
+(() => {
+  const choices = Array.from(document.querySelectorAll('.listen-choices button'));
+  const controls = document.getElementById('listen-toggle');
+  const status = document.getElementById('listen-status');
+  const progress = document.getElementById('listen-progress');
+  const time = document.getElementById('listen-time');
+  const clips = choices.map(b => document.querySelector('.samples source[src="' + b.dataset.file + '"]').parentElement);
+  const labels = choices.map(b => b.querySelector('b').textContent);
+  let selected = 0;
+  let action = 0;
+  function update() {
+    const audio = clips[selected];
+    const end = Number.isFinite(audio.duration) ? audio.duration : 8;
+    progress.max = end;
+    progress.value = audio.currentTime;
+    time.textContent = audio.currentTime.toFixed(1) + ' / ' + end.toFixed(1) + ' s';
+    controls.textContent = audio.ended ? 'Replay' : audio.paused ? audio.currentTime ? 'Resume' : 'Play' : 'Pause';
+  }
+  function select(i) {
+    selected = i;
+    choices.forEach((choice,index) => choice.setAttribute('aria-pressed', String(index === i)));
+    update();
+  }
+  async function start(i, restart) {
+    const request = ++action;
+    if (selected !== i) clips[selected].pause();
+    select(i);
+    const audio = clips[i];
+    if (restart || audio.ended) audio.currentTime = 0;
+    try { await audio.play(); }
+    catch(e) {
+      if(request === action && e.name !== 'AbortError'){
+        status.textContent = 'Unable to play ' + labels[i] + ' here. Try another format or the native players below.';
+        update();
+      }
+    }
+  }
+  choices.forEach((choice,i) => {
+    const audio = clips[i];
+    choice.addEventListener('click', () => start(i,true));
+    audio.addEventListener('play', () => {
+      if (audio.paused) return;
+      select(i);
+      status.textContent = 'Playing ' + labels[i] + '. Select another format to replay the same passage.';
+    });
+    audio.addEventListener('timeupdate', () => { if(i === selected) update(); });
+    audio.addEventListener('pause', () => {
+      if(i !== selected || !audio.paused) return;
+      update();
+      status.textContent = labels[i] + (audio.ended ? ' finished.' : ' paused.');
+    });
+  });
+  controls.addEventListener('click', () => {
+    if(clips[selected].paused) start(selected,false);
+    else clips[selected].pause();
+  });
+})();
+</script>
+<div aria-label="End of chapter" class="hub-bottom" role="navigation"><a href="section-3.html"><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 20 20" width="20"><path d="M17 10H3m6-6-6 6 6 6"></path></svg>03 · Video</a><a href="#top">Top ↑</a><a href="section-5.html">05 · Comparison<svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 20 20" width="20"><path d="M3 10h14m-6-6 6 6-6 6"></path></svg></a></div></body>
+</html>
